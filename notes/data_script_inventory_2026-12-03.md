@@ -1,4 +1,4 @@
-> Historical copy from [data_script_inventory_2026-12-03.md](/home/ppe/d/driley/Projects/hk_umbrella_window_allocation/data_script_inventory_2026-12-03.md); original retained. Commands and relative paths may refer to the original location.
+> Historical copy of the root-level `data_script_inventory_2026-12-03.md`, preserved in commit `52d5fd3`. Commands and relative paths may refer to the original location.
 
 # Run-data script inventory: 2026-12-03
 

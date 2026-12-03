@@ -135,5 +135,5 @@ in the authoritative manifest. **The copied comparison PDFs include only
 - [Script with Gaussian-control and grid-refinement checks](/data/neutrino02/driley/hk_umbrella_window_allocation/MO_mpihalf/mixing/toy_overlap.py)
 - [Execution log](/data/neutrino02/driley/hk_umbrella_window_allocation/MO_mpihalf/mixing/log/toy_overlap.log)
 
-See also the [project status](../../status.md) for the full investigation
+See also the [project status](../../notes/status.md) for the full investigation
 history, solver performance work and next steps.

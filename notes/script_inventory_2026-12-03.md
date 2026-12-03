@@ -1,4 +1,4 @@
-> Historical copy from [script_inventory_2026-12-03.md](/home/ppe/d/driley/Projects/hk_umbrella_window_allocation/script_inventory_2026-12-03.md); original retained. Commands and relative paths may refer to the original location.
+> Historical copy of the root-level `script_inventory_2026-12-03.md`, preserved in commit `52d5fd3`. Commands and relative paths may refer to the original location.
 
 # Script inventory: 2026-12-03
 
@@ -68,4 +68,4 @@ The earlier workspace map recorded `condor-smoke/`; it was absent when this inve
 
 ### tests/mpihalf-stat-dcp-adapt-10k
 
-- [plot_pilot.py](/home/ppe/d/driley/Projects/hk_umbrella_window_allocation/tests/mpihalf-stat-dcp-adapt-10k/plot_pilot.py)
+- [plot_delta_cp_adaptation_10k_pilot.py](../scripts/one-off-scripts/plot_delta_cp_adaptation_10k_pilot.py)

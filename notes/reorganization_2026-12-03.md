@@ -2,8 +2,8 @@
 
 The organized layout began as a copy-first review. The three original
 ridge-scan folders were subsequently moved to `.legacy/` with user approval;
-other originals remain at their old locations. Existing workflows were not
-submitted. Scripts using the old top-level ridge paths need updating. The
+most other originals remained at their old locations at that time. Existing
+workflows were not submitted. Scripts using the old top-level ridge paths need updating. The
 [origin manifest](../tests/copied-file-origins.csv) records original paths
 and SHA-256 hashes for 480 individual copied files, together with the
 current preserved-source path where it differs. Historical Markdown
@@ -37,6 +37,11 @@ with the same missing `double_correction_flip_dm23` failure in its original
 location; posterior estimators 4/4 using the existing LCG environment.
 These are not new physics validation runs. No source repositories were
 modified, no parent Git repository was initialized, and nothing was pushed.
+
+The parent repository was subsequently initialized. Initial commit `52d5fd3`
+preserves the organized files and selected legacy code, notes and configs.
+Seven approved duplicate originals were then removed; their paths in the
+origin manifest are historical and their contents remain in that commit.
 
 Prior to publishing, review site-specific paths and the intended visibility
 of copied configurations, plots, notes and scripts. Nested repositories and

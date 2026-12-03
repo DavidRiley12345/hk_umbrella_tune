@@ -184,7 +184,7 @@ collected PDF pages using `pdftoppm -png -scale-to 2400`.
   [method and exact inputs](/data/neutrino02/driley/hk_umbrella_window_allocation/adaptive_matrix_handoff/first_results/method.json),
   [trace analysis script](/data/neutrino02/driley/hk_umbrella_window_allocation/adaptive_matrix_handoff/first_results/plot_handoff.py),
   [ratio plot script](/data/neutrino02/driley/hk_umbrella_window_allocation/adaptive_matrix_handoff/first_results/plot_increment_ratios.py)
-  and [shared trace reader](/home/ppe/d/driley/Projects/hk_umbrella_window_allocation/plot_burnin_parallel_traces.py).
+  and [shared trace reader](../../scripts/core-scripts/plot_burnin_parallel_traces.py).
 - [Original plot directory](/data/neutrino02/driley/hk_umbrella_window_allocation/adaptive_matrix_handoff/first_results);
   [copy hashes and original paths](support/plot_sources.csv);
   [plotting logs](log/).

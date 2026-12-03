@@ -1,4 +1,4 @@
-> Historical copy from [status.md](/home/ppe/d/driley/Projects/hk_umbrella_window_allocation/status.md); original retained. Commands and relative paths may refer to the original location.
+> Historical copy of the root-level `status.md`, preserved in commit `52d5fd3`. Commands and relative paths may refer to the original location.
 
 # Umbrella Sampling Allocation
 

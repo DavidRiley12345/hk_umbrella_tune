@@ -26,12 +26,13 @@ Data links require access to that filesystem. See
 [copied-file-origins.csv](tests/copied-file-origins.csv) for the exact
 originals and their SHA-256 hashes.
 
-Original ridge-scan folders are preserved in the ignored `.legacy/` archive;
-other original workspace directories and scripts remain in place while the
-copies are reviewed. The parent `.gitignore` excludes those legacy paths,
-the three nested repositories, data, logs and caches. This folder has not
-been initialized as a Git repository. Review local paths, site-specific
-settings and content before any publication.
+Original ridge-scan folders remain in `.legacy/`; other legacy directories
+remain in place while their contents are reviewed. The initial Git commit
+`52d5fd3` records the organized project and selected legacy code, notes and
+configs. Raw data and logs are not included. The parent `.gitignore`
+excludes legacy paths, the three nested repositories, data, logs and caches;
+selected legacy files were explicitly tracked in the initial commit.
+Review local paths, site-specific settings and content before publication.
 
 Three copied core solver-source snapshots are also ignored: core source is
 maintained in `mach3-core`, not published through this parent project.
