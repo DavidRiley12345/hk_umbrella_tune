@@ -1,0 +1,13 @@
+UmbrellaSolver:
+  max_iterations: 200000
+  tolerance: 1.0e-10
+  print_frequency: 500
+  use_openmp: true
+  robustness_check: true
+  cache_windows: true
+  burnin_cutoff: 200000
+  dynamic_files: true
+  dynamic_pattern: /data/neutrino02/driley/hk_umbrella_window_allocation/ordering_specific_delta_cp_adaptation_hk10yr_three_truths_20261129/umbrella_solve_final300k_20261201/inputs/dcp_p1601
+  dynamic_n_windows: 30
+  output_file: /data/neutrino02/driley/hk_umbrella_window_allocation/ordering_specific_delta_cp_adaptation_hk10yr_three_truths_20261129/umbrella_solve_final300k_20261201/results/dcp_p1601/umbrella_final300k.root
+  variable_of_interest: delta_cp

@@ -1,0 +1,31 @@
+batch_dir: ordering_specific_adapt_hk10yr_dcp_m1601_30w_40k_4x200k_20261127
+mach3_experiment_dir: /data/neutrino02/driley/hk_umbrella_window_allocation/ordering_specific_adaptation_hk10yr_dcp_scan_30w_40k_4x200k_20261127/build_adapter/hk
+mach3_core_dir: /data/neutrino02/driley/hk_umbrella_window_allocation/ordering_specific_adaptation_hk10yr_dcp_scan_30w_40k_4x200k_20261127/build_adapter/core
+fit_executable: JointFit
+scheduler: condor
+slurm_account: rpp-blairt2k
+env_type: conda
+conda_path: /home/ppe/d/driley/miniconda3
+job_description: "HK10yr stat-only ordering adaptation, Asimov delta CP minus 1.601 rad"
+email: d.riley.1@research.gla.ac.uk
+parallel_jobs: 1
+batch_name: ordering_adapt_hk10yr_m1601
+base_config_file: ordering_specific_adapt_hk10yr_dcp_m1601_base.yaml
+testing_mode: false
+umbrella_enabled: true
+umbrella_burnin_only: false
+umbrella_centers: "-174 -162 -150 -138 -126 -114 -102 -90 -78 -66 -54 -42 -30 -18 -6 6 18 30 42 54 66 78 90 102 114 126 138 150 162 174"
+umbrella_overlap: 3.0
+umbrella_beta: 1.0
+umbrella_burnin_steps: 40000
+umbrella_parallel_per_window: 4
+umbrella_parallel_steps: 200000
+umbrella_output_dir: /data/neutrino02/driley/hk_umbrella_window_allocation/ordering_specific_adaptation_hk10yr_dcp_scan_30w_40k_4x200k_20261127/runs/dcp_m1601/output
+copy_option: 1
+output_copy_dir: ""
+hadd_enabled: false
+diag_enabled: false
+quick_check_enabled: false
+quick_check_script_path: /home/driley/Projects-T2K-MaCh3/umbrella_t2k/mcm_utils/umbrella_output_quick_check.C
+umbrella_processing_enabled: false
+condor_glasgow: true

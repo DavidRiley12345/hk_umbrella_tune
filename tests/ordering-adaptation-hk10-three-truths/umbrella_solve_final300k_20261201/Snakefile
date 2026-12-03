@@ -1,0 +1,60 @@
+import json
+import re
+import shlex
+import subprocess
+from pathlib import Path
+
+WORK = Path(workflow.basedir).resolve()
+FITS = ["dcp_m1601", "dcp_zero", "dcp_p1601"]
+
+
+def condor(*args):
+    command = f"cd {shlex.quote(str(WORK))} && {shlex.join(args)}"
+    return subprocess.check_output(
+        ["ssh", "-o", "BatchMode=yes", "-S",
+         str(Path.home() / ".ssh/condor-control/hex-gpu"), "hex-gpu", command],
+        text=True,
+    )
+
+
+rule all:
+    input:
+        expand("flags/{fit}_complete.flag", fit=FITS)
+
+
+rule submit_solver:
+    input:
+        "{fit}.submit",
+        "config/{fit}.yaml",
+        "build/UmbrellaSolver"
+    output:
+        "status/{fit}_cluster.txt"
+    run:
+        if wildcards.fit not in FITS:
+            raise ValueError(f"Invalid fit: {wildcards.fit}")
+        result = condor("condor_submit", "-terse", "-maxjobs", "1", str(input[0])).strip()
+        match = re.fullmatch(r"(\d+)\.0(?:\s+-\s+\1\.0)?", result)
+        if not match:
+            raise RuntimeError(f"Unexpected Condor job range: {result!r}")
+        Path(output[0]).write_text(match.group(1) + "\n")
+        print(f"{wildcards.fit}: submitted {result}", flush=True)
+
+
+rule wait_solver:
+    input:
+        "status/{fit}_cluster.txt"
+    output:
+        "flags/{fit}_complete.flag"
+    run:
+        cluster = Path(input[0]).read_text().strip()
+        if not cluster.isdecimal():
+            raise ValueError(f"Invalid cluster: {cluster!r}")
+        condor("condor_wait", "-wait", "604800",
+               f"log/{wildcards.fit}.condor.log", cluster)
+        status_path = WORK / "status" / f"{wildcards.fit}.json"
+        status = json.loads(status_path.read_text())
+        if not status.get("success") or status.get("exit_code") != 0:
+            raise RuntimeError(f"Solver job failed; inspect {status_path}")
+        if not Path(status["output"]).is_file():
+            raise FileNotFoundError(status["output"])
+        Path(output[0]).write_text(json.dumps(status, indent=2) + "\n")

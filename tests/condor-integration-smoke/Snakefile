@@ -1,0 +1,36 @@
+from pathlib import Path
+import sys
+
+RUN = Path(workflow.basedir).resolve()
+WINDOWS = range(3)
+CHAINS = range(3)
+
+rule all:
+    input: "plots"
+
+rule burnin:
+    input: "configs/tempConfig_burnin_{window}.yaml"
+    output: "chains/burnin_window_{window}.root"
+    shell: "{sys.executable:q} {RUN:q}/submit.py burnin_{wildcards.window} fit {input:q} {output:q}"
+
+rule parallel:
+    input:
+        seed="chains/burnin_window_{window}.root",
+        config=lambda wc: f"configs/tempConfig_parallel_{int(wc.window) * 3 + int(wc.chain)}.yaml"
+    output: "chains/parallel_window_{window}_job_{chain}.root"
+    shell: "{sys.executable:q} {RUN:q}/submit.py parallel_{wildcards.window}_{wildcards.chain} fit {input.config:q} {output:q}"
+
+rule combine:
+    input: expand("chains/parallel_window_{window}_job_{chain}.root", window=WINDOWS, chain=CHAINS)
+    output: expand("combined/window_{window}.root", window=WINDOWS)
+    shell: "{sys.executable:q} {RUN:q}/submit.py combine combine"
+
+rule solve:
+    input: rules.combine.output, "solver.yaml"
+    output: "solved.root"
+    shell: "{sys.executable:q} {RUN:q}/submit.py solve solve"
+
+rule analysis:
+    input: "solved.root"
+    output: directory("plots")
+    shell: "{sys.executable:q} {RUN:q}/submit.py analysis plot"

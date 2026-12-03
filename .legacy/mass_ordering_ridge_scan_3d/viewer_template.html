@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive NO/IO likelihood cubes</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #10151d;
+      color: #e8edf4;
+    }
+    body { margin: 0; padding: 1.25rem 2rem 2rem; }
+    h1 { font-size: 1.45rem; margin: 0 0 .3rem; }
+    .subtitle { color: #aeb9c8; margin: 0 0 1.2rem; }
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(250px, 1fr) auto minmax(220px, .7fr);
+      align-items: center;
+      gap: 1rem;
+      padding: .9rem 1rem;
+      background: #1b2430;
+      border: 1px solid #344354;
+      border-radius: .6rem;
+    }
+    .slider-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .8rem; align-items: center; }
+    input[type="range"] { width: 100%; accent-color: #59b6d8; }
+    select, button {
+      color: #e8edf4;
+      background: #263445;
+      border: 1px solid #4a5d72;
+      border-radius: .35rem;
+      padding: .45rem .65rem;
+    }
+    #slice-label { min-width: 13rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .legend { display: flex; align-items: center; gap: .6rem; color: #c6d0dc; font-size: .86rem; }
+    .gradient {
+      height: .7rem;
+      flex: 1;
+      min-width: 90px;
+      border-radius: 1rem;
+      background: linear-gradient(90deg, #163f8a, #087fb4, #39bfa3, #d8d85a, #f8a33c, #c94343);
+    }
+    .canvas-wrap { margin-top: 1rem; border: 1px solid #344354; background: #141b24; border-radius: .6rem; overflow: hidden; }
+    canvas { display: block; width: 100%; height: min(72vh, 760px); min-height: 480px; }
+    .key { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; padding: .7rem 1rem; color: #d7dfe9; font-size: .9rem; }
+    .key label { display: inline-flex; align-items: baseline; gap: .3rem; max-width: 100%; }
+    .key .swatch { flex: none; }
+    .key .swatch::before { content: ""; display: inline-block; width: 1.5rem; border-top: 3px solid currentColor; vertical-align: middle; }
+    .key .no { color: #111820; }
+    .key .io { color: #f0f3f7; }
+    .key .standard { color: #b773ed; }
+    .key .double { color: #101820; }
+    .key .double::before { border-top-style: dotted; }
+    .key .no::before, .key .double::before { filter: drop-shadow(0 0 2px #e8edf4); }
+    .key .sign-flip { color: #0066ff; }
+    .key .dm12-flip { color: #087c34; }
+    .key .solar-flip { color: #e83e9c; }
+    .note { color: #aeb9c8; font-size: .88rem; line-height: 1.45; }
+    @media (max-width: 900px) {
+      body { padding: 1rem; }
+      .controls { grid-template-columns: 1fr; }
+      #slice-label { text-align: left; }
+      canvas { min-height: 620px; height: 75vh; }
+    }
+  </style>
+</head>
+<body>
+  <h1>NO / IO likelihood cubes</h1>
+  <p class="subtitle" id="subtitle"></p>
+  <section class="controls" aria-label="Cube controls">
+    <div class="slider-row">
+      <label for="slice-slider">Clip depth / sin²θ<sub>23</sub></label>
+      <input id="slice-slider" type="range" min="0" max="4" value="0" step="1">
+      <button id="slice-play" type="button">Play</button>
+    </div>
+    <output id="slice-label" for="slice-slider"></output>
+    <label>
+      Colour reference
+      <select id="scale-mode">
+        <option value="global">Combined NO/IO minimum</option>
+        <option value="ordering">Each ordering's own minimum</option>
+      </select>
+    </label>
+    <div class="legend">
+      <span id="scale-low"></span><span class="gradient"></span><span id="scale-high"></span>
+    </div>
+    <div class="note" id="slice-description"></div>
+  </section>
+  <div class="canvas-wrap">
+    <canvas id="cube-canvas" aria-label="Cabinet projection of NO and IO likelihood cubes"></canvas>
+  </div>
+  <div class="key" role="group" aria-label="Visible lines">
+    <label><input type="checkbox" value="no" checked><span class="swatch no"></span>NO profiled ridge (from the scan)</label>
+    <label><input type="checkbox" value="io" checked><span class="swatch io"></span>IO profiled ridge (from the scan)</label>
+    <label><input type="checkbox" value="standard" checked><span class="swatch standard"></span><span id="standard-formula"></span></label>
+    <label><input type="checkbox" value="double" checked><span class="swatch double"></span><span id="double-formula"></span></label>
+    <label><input type="checkbox" value="signFlip" checked><span class="swatch sign-flip"></span>Sign flip: Δm²₂₃(IO) = −Δm²₂₃(NO)</label>
+    <label><input type="checkbox" value="dm12Flip" checked><span class="swatch dm12-flip"></span>Full Δm²₁₂ correction: Δm²₂₃(IO) = −Δm²₂₃(NO) − Δm²₁₂</label>
+    <label><input type="checkbox" value="solarFlip" checked><span class="swatch solar-flip"></span>Solar-weighted correction: Δm²₂₃(IO) = −Δm²₂₃(NO) − sin²θ₁₂ × Δm²₁₂</label>
+  </div>
+  <p class="note">
+    The slider clips away shallower sin²θ<sub>23</sub> layers and highlights the current
+    cross-section. The leftmost position shows the full volume. Cabinet projection keeps
+    δ<sub>CP</sub> and Δm²₂₃ face-on, with sin²θ<sub>23</sub> receding in depth.
+    Ridges are profiled over the scanned Δm²₂₃ grid; flip curves are evaluated at the
+    selected sin²θ<sub>23</sub>. Play moves back and forth through the slice range,
+    taking about five seconds each way; use Pause or the slider to stop it.
+  </p>
+  <script id="cube-data" type="application/json">__CUBE_DATA_JSON__</script>
+  <script>
+    "use strict";
+    const data = JSON.parse(document.getElementById("cube-data").textContent);
+    const canvas = document.getElementById("cube-canvas");
+    const ctx = canvas.getContext("2d");
+    const frameCache = new Map();
+    const layerCache = new Map();
+    let redrawFrame = null;
+    const slider = document.getElementById("slice-slider");
+    const playButton = document.getElementById("slice-play");
+    let playFrame = null;
+    let playDirection = 1;
+    const label = document.getElementById("slice-label");
+    const description = document.getElementById("slice-description");
+    const scaleMode = document.getElementById("scale-mode");
+    const lineControls = Object.fromEntries(
+      [...document.querySelectorAll(".key input")].map((input) => [input.value, input]));
+    const cpValues = data.axes.delta_cp_rad;
+    const sinValues = data.axes.sin2th_23;
+    const nc = cpValues.length;
+    const nd = data.axes.delm2_23.NO.length;
+    const ns = sinValues.length;
+    const subtitle = document.getElementById("subtitle");
+    subtitle.textContent =
+      `Run ${data.run_id} · Asimov δCP = ${Number(data.truth.delta_cp).toFixed(3)} rad · ` +
+      `${nc} × ${nd} × ${ns} grid per ordering`;
+    slider.max = String(ns - 1);
+    playButton.disabled = ns <= 1;
+    document.getElementById("scale-low").textContent = data.color_scale.floor.toPrecision(2);
+    document.getElementById("scale-high").textContent = data.color_scale.max.toPrecision(3);
+
+    function storedFlipFactor(values) {
+      return [1, 2].find((factor) => sinValues.every((sin2th23, s) =>
+        cpValues.every((cp, c) => {
+          const truth = data.truth;
+          const correction = truth.delm2_12 * (truth.sin2th_12 +
+            Math.cos(cp) * Math.sqrt(truth.sin2th_13) *
+            Math.sqrt(sin2th23 / (1 - sin2th23)) *
+            2 * Math.sqrt(truth.sin2th_12 * (1 - truth.sin2th_12)));
+          return Math.abs(values[s][c] -
+            (-data.orderings.NO.ridge_delm2_23[s][c] - factor * correction)) < 1e-12;
+        })));
+    }
+
+    function showStoredFormula(id, name, values) {
+      const factor = storedFlipFactor(values);
+      document.getElementById(id).textContent = factor === undefined
+        ? `${name}: stored prediction; formula not identified`
+        : `${name}: Δm²₂₃(IO) = −Δm²₂₃(NO) − ${factor === 2 ? "2 × " : ""}` +
+          "Δm²₁₂ × [sin²θ₁₂ + cos(δCP) × sinθ₁₃ × tanθ₂₃ × sin(2θ₁₂)]";
+    }
+    showStoredFormula("standard-formula", "Standard functional flip", data.predicted_flip_delm2_23.functional);
+    showStoredFormula("double-formula", "Double correction", data.predicted_flip_delm2_23.double_correction);
+
+    function colorFor(value) {
+      const floor = data.color_scale.floor;
+      const ceiling = data.color_scale.max;
+      const bounded = Math.max(floor, Math.min(ceiling, value));
+      const t = Math.log(bounded / floor) / Math.log(ceiling / floor);
+      const stops = [
+        [0.00, [22, 63, 138]],
+        [0.22, [8, 127, 180]],
+        [0.48, [57, 191, 163]],
+        [0.72, [216, 216, 90]],
+        [0.88, [248, 163, 60]],
+        [1.00, [201, 67, 67]]
+      ];
+      let left = stops[0], right = stops[stops.length - 1];
+      for (let i = 0; i < stops.length - 1; i++) {
+        if (t >= stops[i][0] && t <= stops[i + 1][0]) {
+          left = stops[i]; right = stops[i + 1]; break;
+        }
+      }
+      const f = (t - left[0]) / (right[0] - left[0] || 1);
+      return left[1].map((c, i) => Math.round(c + f * (right[1][i] - c)));
+    }
+
+    function activeDelta(ordering, s, c, d) {
+      const record = data.orderings[ordering];
+      const logl = record.logl[s][c][d];
+      const minimum = scaleMode.value === "global"
+        ? data.global_minimum_2nll
+        : data.minimum_2nll[ordering];
+      return logl - minimum;
+    }
+
+    function sliceImage(ordering, z) {
+      const key = `${scaleMode.value}|${ordering}|${z}`;
+      if (layerCache.has(key)) return layerCache.get(key);
+      const n = data.axes.delm2_23[ordering].length;
+      const layer = document.createElement("canvas");
+      layer.width = nc;
+      layer.height = n;
+      const layerContext = layer.getContext("2d");
+      const image = layerContext.createImageData(nc, n);
+      for (let c = 0; c < nc; c++) {
+        for (let d = 0; d < n; d++) {
+          const offset = ((ordering === "IO" ? d : n - 1 - d) * nc + c) * 4;
+          image.data.set(colorFor(activeDelta(ordering, z, c, d)), offset);
+          image.data[offset + 3] = 255;
+        }
+      }
+      layerContext.putImageData(image, 0, 0);
+      layerCache.set(key, layer);
+      return layer;
+    }
+
+    function resizeCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+      canvas.height = Math.max(1, Math.floor(rect.height * ratio));
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw();
+    }
+
+    function drawCube(context, ordering, panel, selectedSlice, scale, height) {
+      const record = data.orderings[ordering];
+      const dmValues = data.axes.delm2_23[ordering];
+      const n = dmValues.length;
+      const panelWidth = panel.width;
+      const faceWidth = panelWidth * 0.66;
+      const faceHeight = height * 0.56;
+      const depthX = panelWidth * 0.18;
+      const depthY = height * 0.105;
+      const x0 = panel.x + panelWidth * 0.06;
+      const bottom = height * 0.78;
+      const zNorm = (z) => ns <= 1 ? 0 : z / (ns - 1);
+      const project = (xFraction, yFraction, z) => ({
+        x: x0 + xFraction * faceWidth + zNorm(z) * depthX,
+        y: bottom - yFraction * faceHeight - zNorm(z) * depthY
+      });
+
+      context.save();
+      context.textAlign = "center";
+      context.fillStyle = "#edf2f8";
+      context.font = "600 18px system-ui, sans-serif";
+      context.fillText(ordering === "NO" ? "Normal ordering" : "Inverted ordering",
+        panel.x + panelWidth / 2, 35);
+      context.font = "13px system-ui, sans-serif";
+      context.fillStyle = "#b9c5d3";
+      context.fillText(`Δ(−2 ln L) from ${
+        scaleMode.value === "global" ? "combined minimum" : `${ordering} minimum`
+      }`, panel.x + panelWidth / 2, 57);
+
+      for (let z = ns - 1; z >= selectedSlice; z--) {
+        context.globalAlpha = z === selectedSlice ? 0.98 : (selectedSlice === 0 ? 0.18 : 0.08);
+        context.imageSmoothingEnabled = false;
+        const topLeft = project(0, 1, z);
+        context.drawImage(sliceImage(ordering, z), topLeft.x, topLeft.y, faceWidth, faceHeight);
+      }
+      context.globalAlpha = 1;
+
+      const outline = (points, color = "#bdc9d6", width = 1.5) => {
+        context.beginPath();
+        points.forEach((point, index) => {
+          if (index === 0) context.moveTo(point.x, point.y);
+          else context.lineTo(point.x, point.y);
+        });
+        context.strokeStyle = color;
+        context.lineWidth = width;
+        context.stroke();
+      };
+      const a = project(0, 0, 0), b = project(1, 0, 0);
+      const c = project(1, 1, 0), d = project(0, 1, 0);
+      const A = project(0, 0, ns - 1), B = project(1, 0, ns - 1);
+      const C = project(1, 1, ns - 1), D = project(0, 1, ns - 1);
+      [[a,b,c,d,a],[A,B,C,D,A],[a,A],[b,B],[c,C],[d,D]].forEach((edge) =>
+        outline(edge, "#b8c5d4", 1.4));
+
+      const cpTicks = [-Math.PI, -Math.PI / 2, 0, Math.PI / 2, Math.PI];
+      const cpLabels = ["−π", "−π/2", "0", "π/2", "π"];
+      const cpFraction = (value) =>
+        (0.5 + (value - cpValues[0]) / (cpValues[nc - 1] - cpValues[0]) * (nc - 1)) / nc;
+      const dmRange = [dmValues[0], dmValues[dmValues.length - 1]];
+      const dmFraction = (value) => {
+        const fraction = (0.5 + (value - dmRange[0]) / (dmRange[1] - dmRange[0]) * (n - 1)) / n;
+        return ordering === "IO" ? 1 - fraction : fraction;
+      };
+      const dmTicks = [];
+      for (let tick = Math.ceil(dmRange[0] * 1e4 - 1e-8);
+           tick <= Math.floor(dmRange[1] * 1e4 + 1e-8); tick++) {
+        dmTicks.push(tick / 1e4);
+      }
+      cpTicks.forEach((value) => {
+        if (value >= cpValues[0] && value <= cpValues[nc - 1]) {
+          const x = cpFraction(value);
+          outline([project(x, 0, selectedSlice), project(x, 1, selectedSlice)], "rgba(12,20,29,.55)", 1);
+        }
+      });
+      dmTicks.forEach((value) => {
+        const y = dmFraction(value);
+        outline([project(0, y, selectedSlice), project(1, y, selectedSlice)], "rgba(12,20,29,.55)", 1);
+      });
+
+      const lineAtSlice = (values, dmRange, style) => {
+        context.save();
+        context.beginPath();
+        let started = false;
+        for (let i = 0; i < values.length; i++) {
+          const value = values[i];
+          if (value < dmRange[0] || value > dmRange[1]) {
+            started = false;
+            continue;
+          }
+          const fraction = (value - dmRange[0]) / (dmRange[1] - dmRange[0]);
+          const point = project((i + 0.5) / nc, ordering === "IO" ? 1 - fraction : fraction, selectedSlice);
+          if (!started) {
+            context.moveTo(point.x, point.y);
+            started = true;
+          } else {
+            context.lineTo(point.x, point.y);
+          }
+        }
+        context.strokeStyle = style.color;
+        context.lineWidth = style.width;
+        context.setLineDash(style.dash || []);
+        context.stroke();
+        context.restore();
+      };
+      if (ordering === "NO") {
+        if (lineControls.no.checked) lineAtSlice(record.ridge_delm2_23[selectedSlice], dmRange,
+          {color: "#101820", width: 3});
+      } else {
+        if (lineControls.io.checked) lineAtSlice(record.ridge_delm2_23[selectedSlice], dmRange,
+          {color: "#f6f7fa", width: 3, dash: [8, 4]});
+        if (lineControls.standard.checked) lineAtSlice(data.predicted_flip_delm2_23.functional[selectedSlice], dmRange,
+          {color: "#b773ed", width: 3});
+        if (lineControls.double.checked) lineAtSlice(data.predicted_flip_delm2_23.double_correction[selectedSlice], dmRange,
+          {color: "#101820", width: 2.5, dash: [2, 4]});
+        const noRidge = data.orderings.NO.ridge_delm2_23[selectedSlice];
+        if (lineControls.signFlip.checked) lineAtSlice(noRidge.map((value) => -value), dmRange,
+          {color: "#0066ff", width: 3});
+        if (lineControls.dm12Flip.checked) lineAtSlice(noRidge.map((value) => -value - data.truth.delm2_12), dmRange,
+          {color: "#087c34", width: 3});
+        if (lineControls.solarFlip.checked) lineAtSlice(noRidge.map((value) =>
+          -value - data.truth.sin2th_12 * data.truth.delm2_12), dmRange,
+          {color: "#e83e9c", width: 3});
+      }
+
+      const axisColor = "#d1dae5";
+      outline([a, b], axisColor, 1.8);
+      outline([a, d], axisColor, 1.8);
+      outline([a, A], "#59b6d8", 2.2);
+      outline([project(0, 0, selectedSlice), project(1, 0, selectedSlice),
+        project(1, 1, selectedSlice), project(0, 1, selectedSlice),
+        project(0, 0, selectedSlice)], "#000", 3.5);
+      context.fillStyle = axisColor;
+      context.font = "12px system-ui, sans-serif";
+      context.textAlign = "center";
+      cpTicks.forEach((value, i) => {
+        if (value < cpValues[0] || value > cpValues[nc - 1]) return;
+        const p = project(cpFraction(value), 0, 0);
+        context.fillText(cpLabels[i], p.x, p.y + 19);
+      });
+      context.fillText("δCP [rad]", (a.x + b.x) / 2, bottom + 42);
+      context.save();
+      context.translate(a.x - 39, (a.y + d.y) / 2);
+      context.rotate(-Math.PI / 2);
+      context.fillText("Δm²₂₃ [10⁻³ eV²]", 0, 0);
+      context.restore();
+      const depthMid = project(1, 0, (ns - 1) / 2);
+      context.fillStyle = "#72cce9";
+      context.textAlign = "left";
+      context.fillText("sin²θ₂₃", depthMid.x + 8, depthMid.y + 7);
+      context.fillStyle = "#d1dae5";
+      context.textAlign = "left";
+      context.fillText((dmRange[ordering === "IO" ? 0 : 1] * 1e3).toFixed(2), d.x - 29, d.y - 7);
+      context.fillText((dmRange[ordering === "IO" ? 1 : 0] * 1e3).toFixed(2), a.x - 29, a.y + 5);
+      context.textAlign = "right";
+      dmTicks.forEach((value) => {
+        if (Math.abs(value - dmRange[0]) < 1e-10 || Math.abs(value - dmRange[1]) < 1e-10) return;
+        const p = project(0, dmFraction(value), 0);
+        context.fillText((value * 1e3).toFixed(2), p.x - 5, p.y + 4);
+      });
+      context.restore();
+    }
+
+    function draw() {
+      redrawFrame = null;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!width || !height) return;
+      const selectedSlice = Number(slider.value);
+      const selectedValue = sinValues[selectedSlice];
+      label.textContent = `sin²θ₂₃ = ${selectedValue.toFixed(4)} (${selectedSlice + 1}/${ns})`;
+      description.textContent = selectedSlice === 0
+        ? "Full cube visible; selected plane is the front face."
+        : `Showing the section at ${selectedValue.toFixed(4)} and deeper layers.`;
+      const cacheKey = `${canvas.width}|${canvas.height}|${selectedSlice}|${scaleMode.value}`;
+      const cached = frameCache.get(cacheKey);
+      ctx.clearRect(0, 0, width, height);
+      if (cached) {
+        ctx.drawImage(cached, 0, 0, canvas.width, canvas.height, 0, 0, width, height);
+        return;
+      }
+
+      const ratio = window.devicePixelRatio || 1;
+      const frame = document.createElement("canvas");
+      frame.width = canvas.width;
+      frame.height = canvas.height;
+      const frameContext = frame.getContext("2d");
+      frameContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const gap = width * 0.035;
+      const panelWidth = (width - gap) / 2;
+      drawCube(frameContext, "NO", {x: 0, width: panelWidth}, selectedSlice, null, height);
+      drawCube(frameContext, "IO", {x: panelWidth + gap, width: panelWidth}, selectedSlice, null, height);
+      ctx.drawImage(frame, 0, 0, canvas.width, canvas.height, 0, 0, width, height);
+      frameCache.set(cacheKey, frame);
+      if (frameCache.size > 12) frameCache.delete(frameCache.keys().next().value);
+    }
+
+    function scheduleDraw() {
+      if (redrawFrame !== null) return;
+      redrawFrame = requestAnimationFrame(draw);
+    }
+
+    function stopPlayback() {
+      if (playFrame !== null) cancelAnimationFrame(playFrame);
+      playFrame = null;
+      playButton.textContent = "Play";
+    }
+
+    playButton.addEventListener("click", () => {
+      if (playFrame !== null) {
+        stopPlayback();
+        return;
+      }
+      const startSlice = Number(slider.value);
+      if (startSlice === 0) playDirection = 1;
+      if (startSlice === ns - 1) playDirection = -1;
+      const startPhase = playDirection === 1 ? startSlice : 2 * (ns - 1) - startSlice;
+      const startTime = performance.now();
+      playButton.textContent = "Pause";
+      const advance = (time) => {
+        const phase = (startPhase + (time - startTime) * (ns - 1) / 5000) % (2 * (ns - 1));
+        playDirection = phase < ns - 1 ? 1 : -1;
+        const nextSlice = Math.round(playDirection === 1 ? phase : 2 * (ns - 1) - phase);
+        if (nextSlice !== Number(slider.value)) {
+          slider.value = String(nextSlice);
+          scheduleDraw();
+        }
+        playFrame = requestAnimationFrame(advance);
+      };
+      playFrame = requestAnimationFrame(advance);
+    });
+    slider.addEventListener("input", () => {
+      stopPlayback();
+      scheduleDraw();
+    });
+    scaleMode.addEventListener("change", scheduleDraw);
+    document.querySelector(".key").addEventListener("change", () => {
+      frameCache.clear();
+      scheduleDraw();
+    });
+    window.addEventListener("resize", () => {
+      frameCache.clear();
+      resizeCanvas();
+    });
+    resizeCanvas();
+  </script>
+</body>
+</html>

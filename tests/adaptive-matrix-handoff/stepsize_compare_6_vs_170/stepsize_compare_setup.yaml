@@ -1,0 +1,25 @@
+batch_dir: stepsize_compare_6_vs_170
+batch_name: stepsize_compare_6_vs_170
+job_description: stepsize_compare_6_vs_170
+mach3_experiment_dir: /home/ppe/d/driley/Projects/hk_umbrella_window_allocation/mach3-hk
+mach3_core_dir: /home/ppe/d/driley/Projects/hk_umbrella_window_allocation/mach3-core
+fit_executable: JointFit
+scheduler: condor
+condor_glasgow: true
+env_type: conda
+conda_path: /home/ppe/d/driley/miniconda3
+email: d.riley.1@research.gla.ac.uk
+parallel_jobs: 1
+base_config_file: /data/neutrino02/driley/hk_umbrella_window_allocation/adaptive_matrix_handoff/stepsize_compare_6_vs_170/stepsize_compare_base.yaml
+testing_mode: true
+umbrella_enabled: true
+umbrella_centers: -90 0 90
+umbrella_overlap: 3.0
+umbrella_beta: 1.0
+umbrella_burnin_steps: 20000
+umbrella_parallel_per_window: 2
+umbrella_parallel_steps: 20000
+umbrella_output_dir: /data/neutrino02/driley/hk_umbrella_window_allocation/adaptive_matrix_handoff/stepsize_compare_6_vs_170
+copy_option: 1
+quick_check_enabled: false
+umbrella_processing_enabled: false

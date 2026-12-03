@@ -1,0 +1,13 @@
+UmbrellaSolver:
+  max_iterations: 10000
+  tolerance: 1e-10
+  print_frequency: 100
+  use_openmp: true
+  robustness_check: true
+  cache_windows: false
+  burnin_cutoff: 1500000
+  dynamic_files: true
+  dynamic_pattern: "/data/neutrino02/driley/hk_umbrella_window_allocation/MO_mpihalf/combined"
+  dynamic_n_windows: 60
+  output_file: "/data/neutrino02/driley/hk_umbrella_window_allocation/MO_mpihalf/length_sweep/results/fraction_025/attempt_01/umbrella.root"
+  variable_of_interest: "delta_cp"

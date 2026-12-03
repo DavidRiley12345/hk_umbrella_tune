@@ -1,0 +1,8 @@
+{
+  "replicates_per_block_length": 100,
+  "seed": 20261119,
+  "seconds": 60.91055729333311,
+  "method": "Resample equal-length, non-overlapping batches independently within each window, pool all five jobs' batches; solve equal-population umbrella equations for each replicate; evaluate normalized delta-CP histogram.",
+  "approximation": "4096-bin delta-CP counts with center-evaluated biases; validates delta only, not sine near -1 or Jarlskog.",
+  "limitations": "Batches treated as independent, no new exploration, no guarantee at 5sigma. 100 bootstrap replicates give roughly 7% relative noise on an approximately Gaussian SD estimate."
+}

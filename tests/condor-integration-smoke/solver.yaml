@@ -1,0 +1,11 @@
+UmbrellaSolver:
+  max_iterations: 200000
+  tolerance: 1.0e-10
+  print_frequency: 500
+  use_openmp: true
+  dynamic_files: true
+  dynamic_pattern: /home/ppe/d/driley/Projects/hk_umbrella_window_allocation/mach3-condor-smoke/combined
+  dynamic_n_windows: 3
+  output_file: /home/ppe/d/driley/Projects/hk_umbrella_window_allocation/mach3-condor-smoke/solved.root
+  variable_of_interest: delta_cp
+  burnin_cutoff: 0

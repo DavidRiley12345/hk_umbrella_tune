@@ -1,0 +1,10 @@
+condor:
+  host: hex-gpu
+  cpus: 8
+  memory: 8GB
+  disk: 16GB
+  job_flavour: workday
+
+runs:
+  dcp0: condor_101x101_asimov_dcp0_20261126
+  dcp_plus1601: condor_101x101_asimov_dcp_plus1601_20261126

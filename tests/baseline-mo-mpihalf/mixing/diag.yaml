@@ -1,0 +1,6 @@
+PrintToPDF: false
+DiagMCMC:
+  ExcludedGroups: [Flux, XSec]
+  ExcludedNames: [baseline, density]
+  nLags: 25000
+  nBatches: 20

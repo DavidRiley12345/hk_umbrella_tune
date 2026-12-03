@@ -1,0 +1,3881 @@
+{
+  "input": "/data/neutrino02/driley/hk_umbrella_window_allocation/MO_mpihalf/length_sweep/results/fraction_100/attempt_01/umbrella.root",
+  "entries": 120000000,
+  "block_lengths": [
+    50000,
+    100000,
+    200000,
+    400000
+  ],
+  "observables": {
+    "delta_cp": {
+      "mean": -1.551046947468225,
+      "posterior_sd": 0.25263472760815947,
+      "probability_positive": 2.7365188141703126e-29,
+      "refit_compressed_max_cdf_shift": 7.664679417089516e-07,
+      "refit_compressed_mean_shift": 4.930146491717377e-07,
+      "weight_only_kish_ess": 27108414.28607653
+    },
+    "sin_delta_cp": {
+      "mean": -0.968320635330978,
+      "posterior_sd": 0.03853530460729712,
+      "probability_positive": 2.7365188141703126e-29,
+      "refit_compressed_max_cdf_shift": 2.469430571393958e-07,
+      "refit_compressed_mean_shift": -1.3016570452509077e-09,
+      "weight_only_kish_ess": 27108414.28607653
+    },
+    "jarlskog": {
+      "mean": -0.03276165738036554,
+      "posterior_sd": 0.0014275342995918856,
+      "probability_positive": 2.7365188141703126e-29,
+      "refit_compressed_max_cdf_shift": 1.3483274356886658e-07,
+      "refit_compressed_mean_shift": -1.4853481819335902e-11,
+      "weight_only_kish_ess": 27108414.28607653
+    }
+  },
+  "equal_tail_not_HPD": true,
+  "normalization": {
+    "condition_number_fixed_gauge": 669.2529478975379,
+    "saved_normalization_max_score": 4.2049465425256227e-07,
+    "compressed_refit": {
+      "iterations": 1,
+      "max_score": 8.383883864926389e-13
+    },
+    "coarse_refit": {
+      "iterations": 1,
+      "max_score": 5.2008605755382575e-12
+    },
+    "grid_free_energy_max_change": 0.00022048148452737207,
+    "implicit_derivative_relative_error": 4.947505674683447e-06,
+    "independent_job_set_solves": [
+      {
+        "job": 0,
+        "iterations": 3,
+        "max_score": 1.7607443281164592e-14
+      },
+      {
+        "job": 1,
+        "iterations": 4,
+        "max_score": 5.204170427930421e-17
+      },
+      {
+        "job": 2,
+        "iterations": 3,
+        "max_score": 7.875644580934704e-16
+      },
+      {
+        "job": 3,
+        "iterations": 3,
+        "max_score": 1.6579793093995931e-13
+      },
+      {
+        "job": 4,
+        "iterations": 3,
+        "max_score": 8.097689185859736e-15
+      }
+    ]
+  },
+  "limitations": [
+    "Conditional on stationary adequate exploration; cannot detect modes missing from every job.",
+    "Batch-means MCSE includes first-order uncertainty in fitted umbrella normalizations.",
+    "Histogram-center quadrature approximates normalization responses; resolution checks are separate outputs.",
+    "The 1000 replicates bootstrap linearized block influence, NOT full nonlinear reconstructions.",
+    "No Poisson histogram errors or weight-only ESS used as MCMC error estimates.",
+    "400k batches are whole jobs; common starts can cause dependence or common equilibration bias.",
+    "Equal-tailed marginal credible bounds; delta_cp uses the [-pi,pi] coordinate, not circular shortest arcs.",
+    "3sigma mass is 0.9973002039; 5sigma mass is 0.9999994267; these are not discovery significances.",
+    "5sigma claims require validation beyond a single ensemble; tiny nominal tail weights are not proof of precision.",
+    "J and sine credible intervals depend on their induced marginal distributions, not transformed delta intervals.",
+    "Pointwise 1.96-MCSE bands are not simultaneous posterior bands or physical credible regions."
+  ],
+  "window_attribution": {
+    "delta_cp/mean": [
+      {
+        "window": 17,
+        "fraction": 0.2516339978156856
+      },
+      {
+        "window": 15,
+        "fraction": 0.22893292891720293
+      },
+      {
+        "window": 16,
+        "fraction": 0.15195720880730076
+      },
+      {
+        "window": 14,
+        "fraction": 0.13315273236160943
+      },
+      {
+        "window": 13,
+        "fraction": 0.07202288475813443
+      },
+      {
+        "window": 18,
+        "fraction": 0.061461079431701024
+      },
+      {
+        "window": 19,
+        "fraction": 0.04023316027119757
+      },
+      {
+        "window": 12,
+        "fraction": 0.027867393977518803
+      },
+      {
+        "window": 11,
+        "fraction": 0.020095444735760234
+      },
+      {
+        "window": 10,
+        "fraction": 0.005631467609082591
+      },
+      {
+        "window": 20,
+        "fraction": 0.002943933264528923
+      },
+      {
+        "window": 9,
+        "fraction": 0.001317952555038516
+      },
+      {
+        "window": 21,
+        "fraction": 0.0009265326534375048
+      },
+      {
+        "window": 22,
+        "fraction": 0.0007062676087967715
+      },
+      {
+        "window": 8,
+        "fraction": 0.00044348242294226886
+      },
+      {
+        "window": 23,
+        "fraction": 0.00028441716796958596
+      },
+      {
+        "window": 7,
+        "fraction": 0.00025158816370216735
+      },
+      {
+        "window": 6,
+        "fraction": 5.381932992984361e-05
+      },
+      {
+        "window": 44,
+        "fraction": 5.06664142836211e-05
+      },
+      {
+        "window": 24,
+        "fraction": 1.1298599971656923e-05
+      },
+      {
+        "window": 46,
+        "fraction": 2.778747227059514e-06
+      },
+      {
+        "window": 48,
+        "fraction": 2.75353845395494e-06
+      },
+      {
+        "window": 42,
+        "fraction": 1.5645527228550542e-06
+      },
+      {
+        "window": 40,
+        "fraction": 1.2414173463139247e-06
+      },
+      {
+        "window": 52,
+        "fraction": 8.976242784576033e-07
+      },
+      {
+        "window": 55,
+        "fraction": 8.082402388671959e-07
+      },
+      {
+        "window": 56,
+        "fraction": 7.706362989005133e-07
+      },
+      {
+        "window": 25,
+        "fraction": 7.697138261027574e-07
+      },
+      {
+        "window": 50,
+        "fraction": 7.5641443671684e-07
+      },
+      {
+        "window": 45,
+        "fraction": 6.322499204731891e-07
+      },
+      {
+        "window": 47,
+        "fraction": 6.27867256454552e-07
+      },
+      {
+        "window": 49,
+        "fraction": 6.190262408147064e-07
+      },
+      {
+        "window": 38,
+        "fraction": 5.605192544298695e-07
+      },
+      {
+        "window": 33,
+        "fraction": 5.464445491698227e-07
+      },
+      {
+        "window": 37,
+        "fraction": 4.5979372416548416e-07
+      },
+      {
+        "window": 41,
+        "fraction": 4.5898309133674974e-07
+      },
+      {
+        "window": 2,
+        "fraction": 4.5856198219222787e-07
+      },
+      {
+        "window": 0,
+        "fraction": 4.4849812033197554e-07
+      },
+      {
+        "window": 39,
+        "fraction": 3.8159320436597815e-07
+      },
+      {
+        "window": 5,
+        "fraction": 3.4847197940353717e-07
+      },
+      {
+        "window": 32,
+        "fraction": 3.3747294191557945e-07
+      },
+      {
+        "window": 27,
+        "fraction": 3.2403403166132874e-07
+      },
+      {
+        "window": 4,
+        "fraction": 3.0759368173440295e-07
+      },
+      {
+        "window": 35,
+        "fraction": 3.007579671029371e-07
+      },
+      {
+        "window": 51,
+        "fraction": 2.965964355282459e-07
+      },
+      {
+        "window": 43,
+        "fraction": 2.6277430961273593e-07
+      },
+      {
+        "window": 36,
+        "fraction": 2.4033654699832194e-07
+      },
+      {
+        "window": 53,
+        "fraction": 2.35862319240329e-07
+      },
+      {
+        "window": 28,
+        "fraction": 2.3282510902775708e-07
+      },
+      {
+        "window": 54,
+        "fraction": 2.1990622719355414e-07
+      },
+      {
+        "window": 57,
+        "fraction": 1.966834762653511e-07
+      },
+      {
+        "window": 31,
+        "fraction": 1.7172973450330378e-07
+      },
+      {
+        "window": 29,
+        "fraction": 1.3995134328701577e-07
+      },
+      {
+        "window": 58,
+        "fraction": 1.29583833268735e-07
+      },
+      {
+        "window": 59,
+        "fraction": 1.2718768652237156e-07
+      },
+      {
+        "window": 30,
+        "fraction": 9.558347103470531e-08
+      },
+      {
+        "window": 1,
+        "fraction": 8.449090569531149e-08
+      },
+      {
+        "window": 3,
+        "fraction": 5.756186921168753e-08
+      },
+      {
+        "window": 26,
+        "fraction": 5.1061585994995026e-08
+      },
+      {
+        "window": 34,
+        "fraction": 4.8246577828523745e-08
+      }
+    ],
+    "delta_cp/q3_lower": [
+      {
+        "window": 6,
+        "fraction": 0.11021449134330859
+      },
+      {
+        "window": 12,
+        "fraction": 0.10230296717807595
+      },
+      {
+        "window": 5,
+        "fraction": 0.09252753223072611
+      },
+      {
+        "window": 11,
+        "fraction": 0.09176946705340139
+      },
+      {
+        "window": 7,
+        "fraction": 0.0829865051313178
+      },
+      {
+        "window": 15,
+        "fraction": 0.07568674060437329
+      },
+      {
+        "window": 13,
+        "fraction": 0.07289646361059166
+      },
+      {
+        "window": 8,
+        "fraction": 0.07220203192596503
+      },
+      {
+        "window": 14,
+        "fraction": 0.070997513871215
+      },
+      {
+        "window": 10,
+        "fraction": 0.06526106894382092
+      },
+      {
+        "window": 17,
+        "fraction": 0.06264241209672287
+      },
+      {
+        "window": 16,
+        "fraction": 0.03958022897370405
+      },
+      {
+        "window": 9,
+        "fraction": 0.028424633195134618
+      },
+      {
+        "window": 4,
+        "fraction": 0.01696224613608078
+      },
+      {
+        "window": 18,
+        "fraction": 0.0097830865890439
+      },
+      {
+        "window": 19,
+        "fraction": 0.004502020238758923
+      },
+      {
+        "window": 3,
+        "fraction": 0.0004290769977632489
+      },
+      {
+        "window": 20,
+        "fraction": 0.00031700754377239366
+      },
+      {
+        "window": 44,
+        "fraction": 0.00029436355792170066
+      },
+      {
+        "window": 21,
+        "fraction": 4.262798743156596e-05
+      },
+      {
+        "window": 22,
+        "fraction": 3.1264567905911734e-05
+      },
+      {
+        "window": 2,
+        "fraction": 2.347611292205663e-05
+      },
+      {
+        "window": 46,
+        "fraction": 1.6144065687062828e-05
+      },
+      {
+        "window": 48,
+        "fraction": 1.599760684945084e-05
+      },
+      {
+        "window": 42,
+        "fraction": 9.089794740149067e-06
+      },
+      {
+        "window": 40,
+        "fraction": 7.212431195173501e-06
+      },
+      {
+        "window": 23,
+        "fraction": 6.256845664185242e-06
+      },
+      {
+        "window": 52,
+        "fraction": 5.215049851462721e-06
+      },
+      {
+        "window": 55,
+        "fraction": 4.695743276809695e-06
+      },
+      {
+        "window": 56,
+        "fraction": 4.477270331627284e-06
+      },
+      {
+        "window": 50,
+        "fraction": 4.3946438287286546e-06
+      },
+      {
+        "window": 45,
+        "fraction": 3.673268351780808e-06
+      },
+      {
+        "window": 47,
+        "fraction": 3.6478057925688697e-06
+      },
+      {
+        "window": 49,
+        "fraction": 3.5964409415905774e-06
+      },
+      {
+        "window": 38,
+        "fraction": 3.2565249455495125e-06
+      },
+      {
+        "window": 33,
+        "fraction": 3.1747532133996785e-06
+      },
+      {
+        "window": 0,
+        "fraction": 2.6835229573270817e-06
+      },
+      {
+        "window": 37,
+        "fraction": 2.6713261332834943e-06
+      },
+      {
+        "window": 41,
+        "fraction": 2.66661648948692e-06
+      },
+      {
+        "window": 39,
+        "fraction": 2.2169939377843928e-06
+      },
+      {
+        "window": 27,
+        "fraction": 2.0123723681999613e-06
+      },
+      {
+        "window": 32,
+        "fraction": 1.9606624545704344e-06
+      },
+      {
+        "window": 35,
+        "fraction": 1.7473544659090553e-06
+      },
+      {
+        "window": 51,
+        "fraction": 1.7231766499258383e-06
+      },
+      {
+        "window": 43,
+        "fraction": 1.5266756450455422e-06
+      },
+      {
+        "window": 36,
+        "fraction": 1.3963159239376885e-06
+      },
+      {
+        "window": 53,
+        "fraction": 1.3703213944887127e-06
+      },
+      {
+        "window": 28,
+        "fraction": 1.3519133053377152e-06
+      },
+      {
+        "window": 54,
+        "fraction": 1.2776191148166695e-06
+      },
+      {
+        "window": 57,
+        "fraction": 1.1427113712698835e-06
+      },
+      {
+        "window": 31,
+        "fraction": 9.977212691055682e-07
+      },
+      {
+        "window": 29,
+        "fraction": 8.131536924130021e-07
+      },
+      {
+        "window": 58,
+        "fraction": 7.52686219707983e-07
+      },
+      {
+        "window": 59,
+        "fraction": 7.48683147004061e-07
+      },
+      {
+        "window": 1,
+        "fraction": 5.945908421873719e-07
+      },
+      {
+        "window": 30,
+        "fraction": 5.553149562572459e-07
+      },
+      {
+        "window": 25,
+        "fraction": 5.41551552162289e-07
+      },
+      {
+        "window": 24,
+        "fraction": 5.372568568004587e-07
+      },
+      {
+        "window": 26,
+        "fraction": 3.7301992083523824e-07
+      },
+      {
+        "window": 34,
+        "fraction": 2.8030470498407934e-07
+      }
+    ],
+    "delta_cp/q3_upper": [
+      {
+        "window": 17,
+        "fraction": 0.17926735420540288
+      },
+      {
+        "window": 19,
+        "fraction": 0.11742377610621006
+      },
+      {
+        "window": 15,
+        "fraction": 0.1076324623119741
+      },
+      {
+        "window": 24,
+        "fraction": 0.10519461054840588
+      },
+      {
+        "window": 18,
+        "fraction": 0.0962614625857634
+      },
+      {
+        "window": 21,
+        "fraction": 0.09417079394915481
+      },
+      {
+        "window": 16,
+        "fraction": 0.06981825778347757
+      },
+      {
+        "window": 23,
+        "fraction": 0.06400172795706807
+      },
+      {
+        "window": 25,
+        "fraction": 0.06287935278813833
+      },
+      {
+        "window": 22,
+        "fraction": 0.043536533720441285
+      },
+      {
+        "window": 14,
+        "fraction": 0.03505171909517182
+      },
+      {
+        "window": 13,
+        "fraction": 0.008769854156363837
+      },
+      {
+        "window": 20,
+        "fraction": 0.007122061165834794
+      },
+      {
+        "window": 26,
+        "fraction": 0.003422432662194629
+      },
+      {
+        "window": 12,
+        "fraction": 0.003261489759261269
+      },
+      {
+        "window": 11,
+        "fraction": 0.001298005882632181
+      },
+      {
+        "window": 10,
+        "fraction": 0.000260153284975872
+      },
+      {
+        "window": 44,
+        "fraction": 0.0002546486119111367
+      },
+      {
+        "window": 27,
+        "fraction": 0.00018258434226272165
+      },
+      {
+        "window": 9,
+        "fraction": 4.556805235254075e-05
+      },
+      {
+        "window": 28,
+        "fraction": 2.8750879924682188e-05
+      },
+      {
+        "window": 46,
+        "fraction": 1.3965940440641615e-05
+      },
+      {
+        "window": 48,
+        "fraction": 1.383924153821378e-05
+      },
+      {
+        "window": 8,
+        "fraction": 9.607721763810673e-06
+      },
+      {
+        "window": 42,
+        "fraction": 7.863417705419694e-06
+      },
+      {
+        "window": 40,
+        "fraction": 6.239344317256588e-06
+      },
+      {
+        "window": 52,
+        "fraction": 4.511445693557496e-06
+      },
+      {
+        "window": 55,
+        "fraction": 4.0622028841832e-06
+      },
+      {
+        "window": 56,
+        "fraction": 3.8732060407018645e-06
+      },
+      {
+        "window": 50,
+        "fraction": 3.801727220363483e-06
+      },
+      {
+        "window": 7,
+        "fraction": 3.688408349815995e-06
+      },
+      {
+        "window": 45,
+        "fraction": 3.1776782885903478e-06
+      },
+      {
+        "window": 47,
+        "fraction": 3.155651087248918e-06
+      },
+      {
+        "window": 49,
+        "fraction": 3.111216279847468e-06
+      },
+      {
+        "window": 38,
+        "fraction": 2.81716107424225e-06
+      },
+      {
+        "window": 4,
+        "fraction": 2.7556269780552115e-06
+      },
+      {
+        "window": 33,
+        "fraction": 2.746424459427619e-06
+      },
+      {
+        "window": 37,
+        "fraction": 2.3109161220696613e-06
+      },
+      {
+        "window": 2,
+        "fraction": 2.309755742060071e-06
+      },
+      {
+        "window": 41,
+        "fraction": 2.306841894353007e-06
+      },
+      {
+        "window": 0,
+        "fraction": 2.2557713280782263e-06
+      },
+      {
+        "window": 39,
+        "fraction": 1.917881523345221e-06
+      },
+      {
+        "window": 32,
+        "fraction": 1.6961732782846181e-06
+      },
+      {
+        "window": 35,
+        "fraction": 1.5116048726737674e-06
+      },
+      {
+        "window": 51,
+        "fraction": 1.4906890821701155e-06
+      },
+      {
+        "window": 43,
+        "fraction": 1.320699602236484e-06
+      },
+      {
+        "window": 36,
+        "fraction": 1.2079277550887977e-06
+      },
+      {
+        "window": 53,
+        "fraction": 1.1854403561976267e-06
+      },
+      {
+        "window": 54,
+        "fraction": 1.1052452856662622e-06
+      },
+      {
+        "window": 57,
+        "fraction": 9.88525085257039e-07
+      },
+      {
+        "window": 31,
+        "fraction": 8.637228488623744e-07
+      },
+      {
+        "window": 29,
+        "fraction": 7.875586196286955e-07
+      },
+      {
+        "window": 5,
+        "fraction": 6.710960824183635e-07
+      },
+      {
+        "window": 58,
+        "fraction": 6.513401870113835e-07
+      },
+      {
+        "window": 59,
+        "fraction": 6.397394464044945e-07
+      },
+      {
+        "window": 30,
+        "fraction": 4.877745078233533e-07
+      },
+      {
+        "window": 6,
+        "fraction": 4.5298379854456874e-07
+      },
+      {
+        "window": 1,
+        "fraction": 4.2496805570980944e-07
+      },
+      {
+        "window": 3,
+        "fraction": 3.5459485245332565e-07
+      },
+      {
+        "window": 34,
+        "fraction": 2.4248663040869663e-07
+      }
+    ],
+    "delta_cp/q5_lower": [
+      {
+        "window": 4,
+        "fraction": 0.21801276278811638
+      },
+      {
+        "window": 2,
+        "fraction": 0.18357394025967977
+      },
+      {
+        "window": 5,
+        "fraction": 0.06665139109738363
+      },
+      {
+        "window": 12,
+        "fraction": 0.057558777465614996
+      },
+      {
+        "window": 11,
+        "fraction": 0.05168081179865143
+      },
+      {
+        "window": 7,
+        "fraction": 0.04678232336361336
+      },
+      {
+        "window": 15,
+        "fraction": 0.04194901634585927
+      },
+      {
+        "window": 13,
+        "fraction": 0.040665704821821407
+      },
+      {
+        "window": 6,
+        "fraction": 0.03964932748903889
+      },
+      {
+        "window": 14,
+        "fraction": 0.03949645245757148
+      },
+      {
+        "window": 8,
+        "fraction": 0.036181296723891566
+      },
+      {
+        "window": 10,
+        "fraction": 0.03595045560519618
+      },
+      {
+        "window": 17,
+        "fraction": 0.034590656049446056
+      },
+      {
+        "window": 3,
+        "fraction": 0.02890581978293516
+      },
+      {
+        "window": 1,
+        "fraction": 0.027847129904010847
+      },
+      {
+        "window": 16,
+        "fraction": 0.021924984576177975
+      },
+      {
+        "window": 9,
+        "fraction": 0.014217430664769595
+      },
+      {
+        "window": 18,
+        "fraction": 0.0053442044254546775
+      },
+      {
+        "window": 0,
+        "fraction": 0.004830072528274335
+      },
+      {
+        "window": 19,
+        "fraction": 0.0024271913434026145
+      },
+      {
+        "window": 44,
+        "fraction": 0.0008463753458308944
+      },
+      {
+        "window": 59,
+        "fraction": 0.0003843149625232717
+      },
+      {
+        "window": 20,
+        "fraction": 0.00017194586933297709
+      },
+      {
+        "window": 46,
+        "fraction": 4.6418582773887966e-05
+      },
+      {
+        "window": 48,
+        "fraction": 4.599747375411514e-05
+      },
+      {
+        "window": 42,
+        "fraction": 2.613563384353778e-05
+      },
+      {
+        "window": 40,
+        "fraction": 2.0737702690499275e-05
+      },
+      {
+        "window": 21,
+        "fraction": 1.8606313891969174e-05
+      },
+      {
+        "window": 52,
+        "fraction": 1.499468772613409e-05
+      },
+      {
+        "window": 22,
+        "fraction": 1.4238425359452786e-05
+      },
+      {
+        "window": 55,
+        "fraction": 1.3501937291695934e-05
+      },
+      {
+        "window": 56,
+        "fraction": 1.2873545772652771e-05
+      },
+      {
+        "window": 50,
+        "fraction": 1.2635797095949189e-05
+      },
+      {
+        "window": 45,
+        "fraction": 1.0561646263276966e-05
+      },
+      {
+        "window": 47,
+        "fraction": 1.048843447540877e-05
+      },
+      {
+        "window": 49,
+        "fraction": 1.0340746548894089e-05
+      },
+      {
+        "window": 38,
+        "fraction": 9.363395545476735e-06
+      },
+      {
+        "window": 33,
+        "fraction": 9.128279559513784e-06
+      },
+      {
+        "window": 37,
+        "fraction": 7.680789686890987e-06
+      },
+      {
+        "window": 41,
+        "fraction": 7.667248179157368e-06
+      },
+      {
+        "window": 39,
+        "fraction": 6.374460969446472e-06
+      },
+      {
+        "window": 27,
+        "fraction": 5.79457391363376e-06
+      },
+      {
+        "window": 32,
+        "fraction": 5.637438188948263e-06
+      },
+      {
+        "window": 35,
+        "fraction": 5.024119666217028e-06
+      },
+      {
+        "window": 51,
+        "fraction": 4.954601865107353e-06
+      },
+      {
+        "window": 43,
+        "fraction": 4.389607994174676e-06
+      },
+      {
+        "window": 36,
+        "fraction": 4.014788316037383e-06
+      },
+      {
+        "window": 53,
+        "fraction": 3.94004770053956e-06
+      },
+      {
+        "window": 28,
+        "fraction": 3.886976686701663e-06
+      },
+      {
+        "window": 54,
+        "fraction": 3.673488172525052e-06
+      },
+      {
+        "window": 57,
+        "fraction": 3.3931088845360548e-06
+      },
+      {
+        "window": 31,
+        "fraction": 2.8687201630059463e-06
+      },
+      {
+        "window": 29,
+        "fraction": 2.3380411905882394e-06
+      },
+      {
+        "window": 24,
+        "fraction": 2.197310883384739e-06
+      },
+      {
+        "window": 25,
+        "fraction": 1.9713761212858698e-06
+      },
+      {
+        "window": 30,
+        "fraction": 1.596680757339837e-06
+      },
+      {
+        "window": 23,
+        "fraction": 1.4557864385129827e-06
+      },
+      {
+        "window": 26,
+        "fraction": 1.0809017433366644e-06
+      },
+      {
+        "window": 58,
+        "fraction": 8.457089720829318e-07
+      },
+      {
+        "window": 34,
+        "fraction": 8.059523172490007e-07
+      }
+    ],
+    "delta_cp/q5_upper": [
+      {
+        "window": 27,
+        "fraction": 0.13891125095759263
+      },
+      {
+        "window": 17,
+        "fraction": 0.12443469614470702
+      },
+      {
+        "window": 28,
+        "fraction": 0.10108594704889379
+      },
+      {
+        "window": 19,
+        "fraction": 0.08105095993151983
+      },
+      {
+        "window": 24,
+        "fraction": 0.08035036399290521
+      },
+      {
+        "window": 15,
+        "fraction": 0.07418097830045332
+      },
+      {
+        "window": 18,
+        "fraction": 0.06561871838881463
+      },
+      {
+        "window": 21,
+        "fraction": 0.06165478456584595
+      },
+      {
+        "window": 25,
+        "fraction": 0.05935310043769547
+      },
+      {
+        "window": 16,
+        "fraction": 0.047996317097188386
+      },
+      {
+        "window": 23,
+        "fraction": 0.04140676981293094
+      },
+      {
+        "window": 22,
+        "fraction": 0.027689303877512696
+      },
+      {
+        "window": 26,
+        "fraction": 0.027293278474202983
+      },
+      {
+        "window": 29,
+        "fraction": 0.027220415470400525
+      },
+      {
+        "window": 14,
+        "fraction": 0.024065902436852728
+      },
+      {
+        "window": 13,
+        "fraction": 0.005966135426367257
+      },
+      {
+        "window": 20,
+        "fraction": 0.005146886534031831
+      },
+      {
+        "window": 12,
+        "fraction": 0.002208121732079028
+      },
+      {
+        "window": 30,
+        "fraction": 0.002008712254128061
+      },
+      {
+        "window": 44,
+        "fraction": 0.0009131637247243585
+      },
+      {
+        "window": 11,
+        "fraction": 0.0008543022057818698
+      },
+      {
+        "window": 10,
+        "fraction": 0.00016479751845540884
+      },
+      {
+        "window": 46,
+        "fraction": 5.008152247492619e-05
+      },
+      {
+        "window": 48,
+        "fraction": 4.9627183003989056e-05
+      },
+      {
+        "window": 31,
+        "fraction": 3.070694803910141e-05
+      },
+      {
+        "window": 42,
+        "fraction": 2.8198025401570255e-05
+      },
+      {
+        "window": 9,
+        "fraction": 2.7658081691957678e-05
+      },
+      {
+        "window": 40,
+        "fraction": 2.2374135931406488e-05
+      },
+      {
+        "window": 52,
+        "fraction": 1.6177934414083504e-05
+      },
+      {
+        "window": 55,
+        "fraction": 1.4566960609461371e-05
+      },
+      {
+        "window": 56,
+        "fraction": 1.388922258396189e-05
+      },
+      {
+        "window": 50,
+        "fraction": 1.3632901300282195e-05
+      },
+      {
+        "window": 45,
+        "fraction": 1.1395076924056472e-05
+      },
+      {
+        "window": 47,
+        "fraction": 1.1316087992258072e-05
+      },
+      {
+        "window": 49,
+        "fraction": 1.1156745824097803e-05
+      },
+      {
+        "window": 38,
+        "fraction": 1.0102269915143812e-05
+      },
+      {
+        "window": 4,
+        "fraction": 1.0045227740581159e-05
+      },
+      {
+        "window": 33,
+        "fraction": 9.868469545553448e-06
+      },
+      {
+        "window": 37,
+        "fraction": 8.286888217881605e-06
+      },
+      {
+        "window": 2,
+        "fraction": 8.28265728994801e-06
+      },
+      {
+        "window": 41,
+        "fraction": 8.272279631484497e-06
+      },
+      {
+        "window": 0,
+        "fraction": 8.089145652143919e-06
+      },
+      {
+        "window": 39,
+        "fraction": 6.8774766437458895e-06
+      },
+      {
+        "window": 32,
+        "fraction": 6.301836150506432e-06
+      },
+      {
+        "window": 35,
+        "fraction": 5.420549113533009e-06
+      },
+      {
+        "window": 51,
+        "fraction": 5.345574740801484e-06
+      },
+      {
+        "window": 43,
+        "fraction": 4.73599622153282e-06
+      },
+      {
+        "window": 36,
+        "fraction": 4.331597429146034e-06
+      },
+      {
+        "window": 53,
+        "fraction": 4.250960248092283e-06
+      },
+      {
+        "window": 54,
+        "fraction": 3.963382674461148e-06
+      },
+      {
+        "window": 8,
+        "fraction": 3.6230451336445607e-06
+      },
+      {
+        "window": 57,
+        "fraction": 3.54482687009391e-06
+      },
+      {
+        "window": 5,
+        "fraction": 2.792613371022155e-06
+      },
+      {
+        "window": 58,
+        "fraction": 2.335690267043948e-06
+      },
+      {
+        "window": 59,
+        "fraction": 2.2940918802024468e-06
+      },
+      {
+        "window": 1,
+        "fraction": 1.5239235121312322e-06
+      },
+      {
+        "window": 3,
+        "fraction": 1.2777556783922197e-06
+      },
+      {
+        "window": 7,
+        "fraction": 1.266392236815131e-06
+      },
+      {
+        "window": 34,
+        "fraction": 8.699385003796919e-07
+      },
+      {
+        "window": 6,
+        "fraction": 6.102520606249786e-07
+      }
+    ],
+    "sin_delta_cp/mean": [
+      {
+        "window": 17,
+        "fraction": 0.15729902527279005
+      },
+      {
+        "window": 19,
+        "fraction": 0.1547878735544352
+      },
+      {
+        "window": 18,
+        "fraction": 0.12240967708678013
+      },
+      {
+        "window": 11,
+        "fraction": 0.09956247632850848
+      },
+      {
+        "window": 12,
+        "fraction": 0.08936449238070823
+      },
+      {
+        "window": 13,
+        "fraction": 0.08544065695886283
+      },
+      {
+        "window": 15,
+        "fraction": 0.08456186652386953
+      },
+      {
+        "window": 16,
+        "fraction": 0.07319419577830237
+      },
+      {
+        "window": 10,
+        "fraction": 0.046290891499983944
+      },
+      {
+        "window": 14,
+        "fraction": 0.018003784795454128
+      },
+      {
+        "window": 9,
+        "fraction": 0.01617885321940746
+      },
+      {
+        "window": 21,
+        "fraction": 0.011999715840448679
+      },
+      {
+        "window": 20,
+        "fraction": 0.010332290604199957
+      },
+      {
+        "window": 22,
+        "fraction": 0.009418667639279005
+      },
+      {
+        "window": 8,
+        "fraction": 0.007545080215271519
+      },
+      {
+        "window": 23,
+        "fraction": 0.005993025397536106
+      },
+      {
+        "window": 7,
+        "fraction": 0.005671649395756906
+      },
+      {
+        "window": 6,
+        "fraction": 0.0014473229234631575
+      },
+      {
+        "window": 24,
+        "fraction": 0.00040369605442840736
+      },
+      {
+        "window": 25,
+        "fraction": 5.372936899011438e-05
+      },
+      {
+        "window": 5,
+        "fraction": 3.649603004874175e-05
+      },
+      {
+        "window": 4,
+        "fraction": 4.030755739080951e-06
+      },
+      {
+        "window": 26,
+        "fraction": 3.4709460278780696e-07
+      },
+      {
+        "window": 3,
+        "fraction": 6.927512466566885e-08
+      },
+      {
+        "window": 27,
+        "fraction": 4.013071038329694e-08
+      },
+      {
+        "window": 44,
+        "fraction": 1.7513481597768314e-08
+      },
+      {
+        "window": 0,
+        "fraction": 8.732619014743762e-09
+      },
+      {
+        "window": 2,
+        "fraction": 8.243207625175771e-09
+      },
+      {
+        "window": 59,
+        "fraction": 2.8966509550321113e-09
+      },
+      {
+        "window": 1,
+        "fraction": 1.8303277179766509e-09
+      },
+      {
+        "window": 46,
+        "fraction": 9.605088324488653e-10
+      },
+      {
+        "window": 48,
+        "fraction": 9.517951038232164e-10
+      },
+      {
+        "window": 42,
+        "fraction": 5.408072726017985e-10
+      },
+      {
+        "window": 40,
+        "fraction": 4.2911147683602227e-10
+      },
+      {
+        "window": 52,
+        "fraction": 3.1027508965145596e-10
+      },
+      {
+        "window": 55,
+        "fraction": 2.793616745273788e-10
+      },
+      {
+        "window": 56,
+        "fraction": 2.66333230155042e-10
+      },
+      {
+        "window": 50,
+        "fraction": 2.6146413764080296e-10
+      },
+      {
+        "window": 45,
+        "fraction": 2.1854511521693485e-10
+      },
+      {
+        "window": 47,
+        "fraction": 2.1703019243839557e-10
+      },
+      {
+        "window": 49,
+        "fraction": 2.139741844915936e-10
+      },
+      {
+        "window": 38,
+        "fraction": 1.9375051084532443e-10
+      },
+      {
+        "window": 33,
+        "fraction": 1.8888535629366583e-10
+      },
+      {
+        "window": 37,
+        "fraction": 1.5893346779907537e-10
+      },
+      {
+        "window": 41,
+        "fraction": 1.586532625035448e-10
+      },
+      {
+        "window": 58,
+        "fraction": 1.5356311456756342e-10
+      },
+      {
+        "window": 28,
+        "fraction": 1.4611236916002046e-10
+      },
+      {
+        "window": 39,
+        "fraction": 1.3190247740056108e-10
+      },
+      {
+        "window": 32,
+        "fraction": 1.1665214953447986e-10
+      },
+      {
+        "window": 35,
+        "fraction": 1.0396076391445898e-10
+      },
+      {
+        "window": 51,
+        "fraction": 1.0252227808863298e-10
+      },
+      {
+        "window": 43,
+        "fraction": 9.083123606158251e-11
+      },
+      {
+        "window": 36,
+        "fraction": 8.307534200695522e-11
+      },
+      {
+        "window": 53,
+        "fraction": 8.15287393620556e-11
+      },
+      {
+        "window": 54,
+        "fraction": 7.601390909964165e-11
+      },
+      {
+        "window": 57,
+        "fraction": 6.437358500397701e-11
+      },
+      {
+        "window": 31,
+        "fraction": 5.935551939043175e-11
+      },
+      {
+        "window": 29,
+        "fraction": 5.0162136567891347e-11
+      },
+      {
+        "window": 30,
+        "fraction": 3.2851684621662075e-11
+      },
+      {
+        "window": 34,
+        "fraction": 1.6677035815869104e-11
+      }
+    ],
+    "sin_delta_cp/q3_lower": [
+      {
+        "window": 17,
+        "fraction": 0.3305295541266507
+      },
+      {
+        "window": 14,
+        "fraction": 0.18975692761112797
+      },
+      {
+        "window": 13,
+        "fraction": 0.15058503781901006
+      },
+      {
+        "window": 15,
+        "fraction": 0.12168944181263336
+      },
+      {
+        "window": 18,
+        "fraction": 0.054805437799908374
+      },
+      {
+        "window": 16,
+        "fraction": 0.05212040900917624
+      },
+      {
+        "window": 12,
+        "fraction": 0.04053088878558006
+      },
+      {
+        "window": 19,
+        "fraction": 0.03389304890334464
+      },
+      {
+        "window": 11,
+        "fraction": 0.01955208232487158
+      },
+      {
+        "window": 20,
+        "fraction": 0.004870029816369262
+      },
+      {
+        "window": 10,
+        "fraction": 0.0012926717287588708
+      },
+      {
+        "window": 21,
+        "fraction": 0.00010061299358137733
+      },
+      {
+        "window": 9,
+        "fraction": 8.683281537247079e-05
+      },
+      {
+        "window": 22,
+        "fraction": 7.756786205745507e-05
+      },
+      {
+        "window": 8,
+        "fraction": 3.8038406208110365e-05
+      },
+      {
+        "window": 23,
+        "fraction": 3.5476141058663574e-05
+      },
+      {
+        "window": 7,
+        "fraction": 2.7072554067444273e-05
+      },
+      {
+        "window": 6,
+        "fraction": 6.565943342036674e-06
+      },
+      {
+        "window": 24,
+        "fraction": 1.6731364822678976e-06
+      },
+      {
+        "window": 44,
+        "fraction": 2.2559963701842613e-07
+      },
+      {
+        "window": 25,
+        "fraction": 1.6771541779018872e-07
+      },
+      {
+        "window": 5,
+        "fraction": 1.278087275430696e-07
+      },
+      {
+        "window": 4,
+        "fraction": 1.82875739911768e-08
+      },
+      {
+        "window": 46,
+        "fraction": 1.2372779377720297e-08
+      },
+      {
+        "window": 48,
+        "fraction": 1.2260533620008331e-08
+      },
+      {
+        "window": 42,
+        "fraction": 6.96640035318926e-09
+      },
+      {
+        "window": 40,
+        "fraction": 5.527592719407961e-09
+      },
+      {
+        "window": 52,
+        "fraction": 3.9968036866718055e-09
+      },
+      {
+        "window": 55,
+        "fraction": 3.598808134934033e-09
+      },
+      {
+        "window": 56,
+        "fraction": 3.43137105619167e-09
+      },
+      {
+        "window": 50,
+        "fraction": 3.3680461657278643e-09
+      },
+      {
+        "window": 45,
+        "fraction": 2.8151854553158525e-09
+      },
+      {
+        "window": 47,
+        "fraction": 2.795671001294824e-09
+      },
+      {
+        "window": 49,
+        "fraction": 2.756305083115988e-09
+      },
+      {
+        "window": 38,
+        "fraction": 2.4957941495169834e-09
+      },
+      {
+        "window": 33,
+        "fraction": 2.4331244821259378e-09
+      },
+      {
+        "window": 37,
+        "fraction": 2.047298960117248e-09
+      },
+      {
+        "window": 41,
+        "fraction": 2.04368949863387e-09
+      },
+      {
+        "window": 2,
+        "fraction": 1.9989841881023247e-09
+      },
+      {
+        "window": 0,
+        "fraction": 1.998201662688142e-09
+      },
+      {
+        "window": 39,
+        "fraction": 1.699099681841644e-09
+      },
+      {
+        "window": 32,
+        "fraction": 1.5026477997031328e-09
+      },
+      {
+        "window": 35,
+        "fraction": 1.3391689379999551e-09
+      },
+      {
+        "window": 27,
+        "fraction": 1.3370080413858405e-09
+      },
+      {
+        "window": 51,
+        "fraction": 1.320639108617791e-09
+      },
+      {
+        "window": 43,
+        "fraction": 1.1700411348044407e-09
+      },
+      {
+        "window": 36,
+        "fraction": 1.0701337075581687e-09
+      },
+      {
+        "window": 28,
+        "fraction": 1.0560751999272377e-09
+      },
+      {
+        "window": 53,
+        "fraction": 1.0502115525314857e-09
+      },
+      {
+        "window": 54,
+        "fraction": 9.791647140503393e-10
+      },
+      {
+        "window": 57,
+        "fraction": 8.757592874304094e-10
+      },
+      {
+        "window": 31,
+        "fraction": 7.646553110286851e-10
+      },
+      {
+        "window": 29,
+        "fraction": 6.229416227176576e-10
+      },
+      {
+        "window": 26,
+        "fraction": 5.843079548738403e-10
+      },
+      {
+        "window": 58,
+        "fraction": 5.770400610312327e-10
+      },
+      {
+        "window": 59,
+        "fraction": 5.667398012273803e-10
+      },
+      {
+        "window": 3,
+        "fraction": 5.595625543752312e-10
+      },
+      {
+        "window": 30,
+        "fraction": 4.2566467196366114e-10
+      },
+      {
+        "window": 1,
+        "fraction": 3.7676703799165457e-10
+      },
+      {
+        "window": 34,
+        "fraction": 2.1482496059019338e-10
+      }
+    ],
+    "sin_delta_cp/q3_upper": [
+      {
+        "window": 5,
+        "fraction": 0.12839375730482303
+      },
+      {
+        "window": 6,
+        "fraction": 0.11984078595246345
+      },
+      {
+        "window": 12,
+        "fraction": 0.09173494277094009
+      },
+      {
+        "window": 7,
+        "fraction": 0.08482284755520285
+      },
+      {
+        "window": 11,
+        "fraction": 0.08271335826713722
+      },
+      {
+        "window": 8,
+        "fraction": 0.0667258046306713
+      },
+      {
+        "window": 10,
+        "fraction": 0.061840178947316214
+      },
+      {
+        "window": 4,
+        "fraction": 0.05669630744430723
+      },
+      {
+        "window": 13,
+        "fraction": 0.04865077392125213
+      },
+      {
+        "window": 24,
+        "fraction": 0.04394781541984415
+      },
+      {
+        "window": 25,
+        "fraction": 0.037652069680281085
+      },
+      {
+        "window": 21,
+        "fraction": 0.0304716041517025
+      },
+      {
+        "window": 14,
+        "fraction": 0.026859493416603503
+      },
+      {
+        "window": 9,
+        "fraction": 0.023951386277256428
+      },
+      {
+        "window": 19,
+        "fraction": 0.02143364250373631
+      },
+      {
+        "window": 23,
+        "fraction": 0.01900052099501139
+      },
+      {
+        "window": 22,
+        "fraction": 0.013786900859833124
+      },
+      {
+        "window": 15,
+        "fraction": 0.009951916845212438
+      },
+      {
+        "window": 18,
+        "fraction": 0.008275689056265493
+      },
+      {
+        "window": 16,
+        "fraction": 0.006450094065443095
+      },
+      {
+        "window": 26,
+        "fraction": 0.0058536997261293905
+      },
+      {
+        "window": 17,
+        "fraction": 0.004986278222372407
+      },
+      {
+        "window": 3,
+        "fraction": 0.002807868695509685
+      },
+      {
+        "window": 20,
+        "fraction": 0.00145805439581991
+      },
+      {
+        "window": 27,
+        "fraction": 0.0014546049139392667
+      },
+      {
+        "window": 2,
+        "fraction": 0.00010009896639318752
+      },
+      {
+        "window": 28,
+        "fraction": 6.296234467810051e-05
+      },
+      {
+        "window": 44,
+        "fraction": 5.50297577959128e-05
+      },
+      {
+        "window": 46,
+        "fraction": 3.0180503010627096e-06
+      },
+      {
+        "window": 48,
+        "fraction": 2.990670572338698e-06
+      },
+      {
+        "window": 42,
+        "fraction": 1.6992905184350544e-06
+      },
+      {
+        "window": 40,
+        "fraction": 1.348327030080577e-06
+      },
+      {
+        "window": 52,
+        "fraction": 9.749268294178496e-07
+      },
+      {
+        "window": 55,
+        "fraction": 8.778451639999073e-07
+      },
+      {
+        "window": 56,
+        "fraction": 8.370028406593186e-07
+      },
+      {
+        "window": 50,
+        "fraction": 8.215561301240635e-07
+      },
+      {
+        "window": 45,
+        "fraction": 6.866986835785896e-07
+      },
+      {
+        "window": 47,
+        "fraction": 6.819385886970476e-07
+      },
+      {
+        "window": 49,
+        "fraction": 6.723361931817641e-07
+      },
+      {
+        "window": 38,
+        "fraction": 6.087906406898174e-07
+      },
+      {
+        "window": 33,
+        "fraction": 5.934978748202692e-07
+      },
+      {
+        "window": 0,
+        "fraction": 5.435527310883533e-07
+      },
+      {
+        "window": 37,
+        "fraction": 4.993907233332236e-07
+      },
+      {
+        "window": 41,
+        "fraction": 4.985102795222224e-07
+      },
+      {
+        "window": 1,
+        "fraction": 4.858305112770406e-07
+      },
+      {
+        "window": 39,
+        "fraction": 4.1445564898131494e-07
+      },
+      {
+        "window": 29,
+        "fraction": 3.792597493140784e-07
+      },
+      {
+        "window": 32,
+        "fraction": 3.665448775623173e-07
+      },
+      {
+        "window": 35,
+        "fraction": 3.2665897906770646e-07
+      },
+      {
+        "window": 51,
+        "fraction": 3.2213903906884584e-07
+      },
+      {
+        "window": 43,
+        "fraction": 2.8540418378405074e-07
+      },
+      {
+        "window": 36,
+        "fraction": 2.6103410317816545e-07
+      },
+      {
+        "window": 53,
+        "fraction": 2.5617455840482353e-07
+      },
+      {
+        "window": 54,
+        "fraction": 2.388443412273488e-07
+      },
+      {
+        "window": 57,
+        "fraction": 2.136326157759914e-07
+      },
+      {
+        "window": 31,
+        "fraction": 1.8554789024792634e-07
+      },
+      {
+        "window": 59,
+        "fraction": 1.4464435013834714e-07
+      },
+      {
+        "window": 58,
+        "fraction": 1.4054212215478562e-07
+      },
+      {
+        "window": 30,
+        "fraction": 8.741244176748026e-08
+      },
+      {
+        "window": 34,
+        "fraction": 5.2401546216369566e-08
+      }
+    ],
+    "sin_delta_cp/q5_lower": [
+      {
+        "window": 16,
+        "fraction": 0.9998788638411709
+      },
+      {
+        "window": 17,
+        "fraction": 3.993258287511256e-05
+      },
+      {
+        "window": 15,
+        "fraction": 2.9828247260164705e-05
+      },
+      {
+        "window": 18,
+        "fraction": 1.794266707469299e-05
+      },
+      {
+        "window": 19,
+        "fraction": 1.6846359234559764e-05
+      },
+      {
+        "window": 14,
+        "fraction": 4.6455585961474415e-06
+      },
+      {
+        "window": 12,
+        "fraction": 3.176246361293338e-06
+      },
+      {
+        "window": 11,
+        "fraction": 2.720454768840492e-06
+      },
+      {
+        "window": 10,
+        "fraction": 1.4893891600410935e-06
+      },
+      {
+        "window": 20,
+        "fraction": 1.2949902976167954e-06
+      },
+      {
+        "window": 13,
+        "fraction": 1.0167592336357393e-06
+      },
+      {
+        "window": 21,
+        "fraction": 6.072590087076177e-07
+      },
+      {
+        "window": 9,
+        "fraction": 5.137585616677286e-07
+      },
+      {
+        "window": 22,
+        "fraction": 4.6804115503515076e-07
+      },
+      {
+        "window": 8,
+        "fraction": 2.2598130190941263e-07
+      },
+      {
+        "window": 23,
+        "fraction": 2.1338393636754235e-07
+      },
+      {
+        "window": 7,
+        "fraction": 1.613235038609796e-07
+      },
+      {
+        "window": 6,
+        "fraction": 3.9202843747308996e-08
+      },
+      {
+        "window": 24,
+        "fraction": 1.0024678520583566e-08
+      },
+      {
+        "window": 44,
+        "fraction": 1.4572561194523064e-09
+      },
+      {
+        "window": 25,
+        "fraction": 9.999816009724782e-10
+      },
+      {
+        "window": 5,
+        "fraction": 7.716299975700705e-10
+      },
+      {
+        "window": 4,
+        "fraction": 1.1253246845845971e-10
+      },
+      {
+        "window": 46,
+        "fraction": 7.992170865641509e-11
+      },
+      {
+        "window": 48,
+        "fraction": 7.919665954071831e-11
+      },
+      {
+        "window": 42,
+        "fraction": 4.4999316840370646e-11
+      },
+      {
+        "window": 40,
+        "fraction": 3.570536913398943e-11
+      },
+      {
+        "window": 52,
+        "fraction": 2.5817269511718967e-11
+      },
+      {
+        "window": 55,
+        "fraction": 2.324642560019133e-11
+      },
+      {
+        "window": 56,
+        "fraction": 2.216486930511825e-11
+      },
+      {
+        "window": 50,
+        "fraction": 2.1755823504336776e-11
+      },
+      {
+        "window": 45,
+        "fraction": 1.818463135115116e-11
+      },
+      {
+        "window": 47,
+        "fraction": 1.805857814515751e-11
+      },
+      {
+        "window": 49,
+        "fraction": 1.7804294823001366e-11
+      },
+      {
+        "window": 38,
+        "fraction": 1.612152991520783e-11
+      },
+      {
+        "window": 33,
+        "fraction": 1.5716716508386564e-11
+      },
+      {
+        "window": 37,
+        "fraction": 1.322448465503219e-11
+      },
+      {
+        "window": 41,
+        "fraction": 1.3201169414900042e-11
+      },
+      {
+        "window": 2,
+        "fraction": 1.2921026927274126e-11
+      },
+      {
+        "window": 0,
+        "fraction": 1.2907405693881168e-11
+      },
+      {
+        "window": 39,
+        "fraction": 1.0975298726263814e-11
+      },
+      {
+        "window": 32,
+        "fraction": 9.706321915360482e-12
+      },
+      {
+        "window": 27,
+        "fraction": 8.691714048794787e-12
+      },
+      {
+        "window": 35,
+        "fraction": 8.650333642619063e-12
+      },
+      {
+        "window": 51,
+        "fraction": 8.530640598765515e-12
+      },
+      {
+        "window": 43,
+        "fraction": 7.5578561491836e-12
+      },
+      {
+        "window": 36,
+        "fraction": 6.9125062196787005e-12
+      },
+      {
+        "window": 28,
+        "fraction": 6.8157709692088135e-12
+      },
+      {
+        "window": 53,
+        "fraction": 6.783819477151563e-12
+      },
+      {
+        "window": 54,
+        "fraction": 6.32489391544125e-12
+      },
+      {
+        "window": 57,
+        "fraction": 5.656948746610416e-12
+      },
+      {
+        "window": 31,
+        "fraction": 4.9392739036350675e-12
+      },
+      {
+        "window": 29,
+        "fraction": 4.023977237419646e-12
+      },
+      {
+        "window": 58,
+        "fraction": 3.72737786603972e-12
+      },
+      {
+        "window": 59,
+        "fraction": 3.660849861521867e-12
+      },
+      {
+        "window": 3,
+        "fraction": 3.555313265559555e-12
+      },
+      {
+        "window": 26,
+        "fraction": 3.5460380199968657e-12
+      },
+      {
+        "window": 30,
+        "fraction": 2.7495515635539867e-12
+      },
+      {
+        "window": 1,
+        "fraction": 2.4337037377746205e-12
+      },
+      {
+        "window": 34,
+        "fraction": 1.3876573232247063e-12
+      }
+    ],
+    "sin_delta_cp/q5_upper": [
+      {
+        "window": 4,
+        "fraction": 0.2285959503860742
+      },
+      {
+        "window": 2,
+        "fraction": 0.19348111413455937
+      },
+      {
+        "window": 5,
+        "fraction": 0.06989721162354258
+      },
+      {
+        "window": 12,
+        "fraction": 0.05781891479973931
+      },
+      {
+        "window": 11,
+        "fraction": 0.051961365242073974
+      },
+      {
+        "window": 7,
+        "fraction": 0.04893765051556135
+      },
+      {
+        "window": 6,
+        "fraction": 0.04152459613474309
+      },
+      {
+        "window": 8,
+        "fraction": 0.037749717783775553
+      },
+      {
+        "window": 13,
+        "fraction": 0.03733682466661286
+      },
+      {
+        "window": 10,
+        "fraction": 0.03690944248011023
+      },
+      {
+        "window": 1,
+        "fraction": 0.03388669922393738
+      },
+      {
+        "window": 14,
+        "fraction": 0.0311472368693001
+      },
+      {
+        "window": 3,
+        "fraction": 0.030066068845034172
+      },
+      {
+        "window": 15,
+        "fraction": 0.026333869400470736
+      },
+      {
+        "window": 17,
+        "fraction": 0.016967003055742017
+      },
+      {
+        "window": 9,
+        "fraction": 0.014702822640397312
+      },
+      {
+        "window": 16,
+        "fraction": 0.013404418193716816
+      },
+      {
+        "window": 0,
+        "fraction": 0.0057015694456643996
+      },
+      {
+        "window": 27,
+        "fraction": 0.005222855266327703
+      },
+      {
+        "window": 28,
+        "fraction": 0.0038461858656205082
+      },
+      {
+        "window": 24,
+        "fraction": 0.0027787338463705225
+      },
+      {
+        "window": 25,
+        "fraction": 0.002070604329851689
+      },
+      {
+        "window": 21,
+        "fraction": 0.001797330587693011
+      },
+      {
+        "window": 29,
+        "fraction": 0.0015433288285930876
+      },
+      {
+        "window": 23,
+        "fraction": 0.0012733313723980876
+      },
+      {
+        "window": 18,
+        "fraction": 0.0010470716245097687
+      },
+      {
+        "window": 26,
+        "fraction": 0.0009705727532980204
+      },
+      {
+        "window": 22,
+        "fraction": 0.0007660114553255332
+      },
+      {
+        "window": 30,
+        "fraction": 0.0005835888909039224
+      },
+      {
+        "window": 44,
+        "fraction": 0.0005747517768708581
+      },
+      {
+        "window": 19,
+        "fraction": 0.0004409880127855024
+      },
+      {
+        "window": 59,
+        "fraction": 0.00038579459144578266
+      },
+      {
+        "window": 20,
+        "fraction": 6.775559759696545e-05
+      },
+      {
+        "window": 46,
+        "fraction": 3.1521668557770585e-05
+      },
+      {
+        "window": 48,
+        "fraction": 3.12357042082715e-05
+      },
+      {
+        "window": 42,
+        "fraction": 1.7748037750027747e-05
+      },
+      {
+        "window": 40,
+        "fraction": 1.4082442474731619e-05
+      },
+      {
+        "window": 52,
+        "fraction": 1.0182507663158405e-05
+      },
+      {
+        "window": 55,
+        "fraction": 9.168939889120872e-06
+      },
+      {
+        "window": 56,
+        "fraction": 8.742593347725122e-06
+      },
+      {
+        "window": 50,
+        "fraction": 8.58064558928026e-06
+      },
+      {
+        "window": 45,
+        "fraction": 7.172142956645415e-06
+      },
+      {
+        "window": 47,
+        "fraction": 7.122426739335179e-06
+      },
+      {
+        "window": 49,
+        "fraction": 7.022135659741696e-06
+      },
+      {
+        "window": 38,
+        "fraction": 6.358442030772102e-06
+      },
+      {
+        "window": 33,
+        "fraction": 6.175358995032356e-06
+      },
+      {
+        "window": 37,
+        "fraction": 5.215827249492137e-06
+      },
+      {
+        "window": 41,
+        "fraction": 5.2066311654021184e-06
+      },
+      {
+        "window": 39,
+        "fraction": 4.328733024132104e-06
+      },
+      {
+        "window": 31,
+        "fraction": 3.9192946239431e-06
+      },
+      {
+        "window": 32,
+        "fraction": 3.910824995315299e-06
+      },
+      {
+        "window": 35,
+        "fraction": 3.4118457324471847e-06
+      },
+      {
+        "window": 51,
+        "fraction": 3.3645430044634302e-06
+      },
+      {
+        "window": 43,
+        "fraction": 2.9808702719054316e-06
+      },
+      {
+        "window": 36,
+        "fraction": 2.726342909423634e-06
+      },
+      {
+        "window": 53,
+        "fraction": 2.6755855177592225e-06
+      },
+      {
+        "window": 54,
+        "fraction": 2.4945674791736978e-06
+      },
+      {
+        "window": 57,
+        "fraction": 2.3324358948977947e-06
+      },
+      {
+        "window": 34,
+        "fraction": 5.475533657197523e-07
+      },
+      {
+        "window": 58,
+        "fraction": 3.9165825791833187e-07
+      }
+    ],
+    "jarlskog/mean": [
+      {
+        "window": 17,
+        "fraction": 0.1566002255943692
+      },
+      {
+        "window": 19,
+        "fraction": 0.14823226363572814
+      },
+      {
+        "window": 12,
+        "fraction": 0.11577715914785494
+      },
+      {
+        "window": 18,
+        "fraction": 0.1130506446881732
+      },
+      {
+        "window": 11,
+        "fraction": 0.09901441693829272
+      },
+      {
+        "window": 15,
+        "fraction": 0.08624071461568135
+      },
+      {
+        "window": 13,
+        "fraction": 0.08319286421319873
+      },
+      {
+        "window": 16,
+        "fraction": 0.06525358137629529
+      },
+      {
+        "window": 10,
+        "fraction": 0.043844515964009935
+      },
+      {
+        "window": 14,
+        "fraction": 0.02149785677021434
+      },
+      {
+        "window": 21,
+        "fraction": 0.017014269906325354
+      },
+      {
+        "window": 9,
+        "fraction": 0.014714951961461853
+      },
+      {
+        "window": 20,
+        "fraction": 0.008990256063044131
+      },
+      {
+        "window": 8,
+        "fraction": 0.007083720112027275
+      },
+      {
+        "window": 23,
+        "fraction": 0.006099626933563433
+      },
+      {
+        "window": 22,
+        "fraction": 0.005901277194871998
+      },
+      {
+        "window": 7,
+        "fraction": 0.005724796809001969
+      },
+      {
+        "window": 6,
+        "fraction": 0.001325248033741272
+      },
+      {
+        "window": 24,
+        "fraction": 0.00034212679656785784
+      },
+      {
+        "window": 25,
+        "fraction": 4.937035623302434e-05
+      },
+      {
+        "window": 5,
+        "fraction": 4.376985973317456e-05
+      },
+      {
+        "window": 4,
+        "fraction": 5.652527647683525e-06
+      },
+      {
+        "window": 26,
+        "fraction": 6.364778173404098e-07
+      },
+      {
+        "window": 27,
+        "fraction": 3.252409384407739e-08
+      },
+      {
+        "window": 3,
+        "fraction": 1.998655915190928e-08
+      },
+      {
+        "window": 28,
+        "fraction": 1.0486221683622035e-09
+      },
+      {
+        "window": 2,
+        "fraction": 3.215148661570538e-10
+      },
+      {
+        "window": 1,
+        "fraction": 1.1576280469599039e-10
+      },
+      {
+        "window": 0,
+        "fraction": 1.7746084094221524e-11
+      },
+      {
+        "window": 59,
+        "fraction": 5.6186655802430134e-12
+      },
+      {
+        "window": 29,
+        "fraction": 2.941864263651058e-12
+      },
+      {
+        "window": 44,
+        "fraction": 8.549037451298483e-13
+      },
+      {
+        "window": 58,
+        "fraction": 1.2044131650791662e-13
+      },
+      {
+        "window": 46,
+        "fraction": 4.6886314061761855e-14
+      },
+      {
+        "window": 48,
+        "fraction": 4.6460961817060754e-14
+      },
+      {
+        "window": 42,
+        "fraction": 2.6398987188857648e-14
+      },
+      {
+        "window": 40,
+        "fraction": 2.0946664829510364e-14
+      },
+      {
+        "window": 52,
+        "fraction": 1.5145779554972927e-14
+      },
+      {
+        "window": 55,
+        "fraction": 1.3632026387579542e-14
+      },
+      {
+        "window": 56,
+        "fraction": 1.2987689309375758e-14
+      },
+      {
+        "window": 50,
+        "fraction": 1.2763120201748694e-14
+      },
+      {
+        "window": 45,
+        "fraction": 1.0668069435207885e-14
+      },
+      {
+        "window": 47,
+        "fraction": 1.0594119886859113e-14
+      },
+      {
+        "window": 49,
+        "fraction": 1.0444943864570533e-14
+      },
+      {
+        "window": 38,
+        "fraction": 9.457744063328061e-15
+      },
+      {
+        "window": 33,
+        "fraction": 9.219946869315606e-15
+      },
+      {
+        "window": 37,
+        "fraction": 7.758184388468555e-15
+      },
+      {
+        "window": 41,
+        "fraction": 7.7445064869654e-15
+      },
+      {
+        "window": 39,
+        "fraction": 6.438692765525614e-15
+      },
+      {
+        "window": 32,
+        "fraction": 5.695527664320281e-15
+      },
+      {
+        "window": 30,
+        "fraction": 5.611791980161009e-15
+      },
+      {
+        "window": 35,
+        "fraction": 5.07474618304555e-15
+      },
+      {
+        "window": 51,
+        "fraction": 5.004526269596918e-15
+      },
+      {
+        "window": 43,
+        "fraction": 4.433839518777644e-15
+      },
+      {
+        "window": 36,
+        "fraction": 4.055242871491454e-15
+      },
+      {
+        "window": 53,
+        "fraction": 3.979738493180139e-15
+      },
+      {
+        "window": 54,
+        "fraction": 3.7107059436719036e-15
+      },
+      {
+        "window": 31,
+        "fraction": 2.8175222474442564e-15
+      },
+      {
+        "window": 57,
+        "fraction": 2.341609336174028e-15
+      },
+      {
+        "window": 34,
+        "fraction": 8.140815379789744e-16
+      }
+    ],
+    "jarlskog/q3_lower": [
+      {
+        "window": 12,
+        "fraction": 0.31183720826760736
+      },
+      {
+        "window": 17,
+        "fraction": 0.1526083321662559
+      },
+      {
+        "window": 13,
+        "fraction": 0.12804139467111833
+      },
+      {
+        "window": 11,
+        "fraction": 0.12011734482785265
+      },
+      {
+        "window": 14,
+        "fraction": 0.097788565648251
+      },
+      {
+        "window": 18,
+        "fraction": 0.07475917646580654
+      },
+      {
+        "window": 19,
+        "fraction": 0.06010541012809081
+      },
+      {
+        "window": 16,
+        "fraction": 0.035431747181361946
+      },
+      {
+        "window": 15,
+        "fraction": 0.016956929634149874
+      },
+      {
+        "window": 20,
+        "fraction": 0.0011824616856911975
+      },
+      {
+        "window": 21,
+        "fraction": 0.0007749344768740294
+      },
+      {
+        "window": 10,
+        "fraction": 0.00018975546140198913
+      },
+      {
+        "window": 9,
+        "fraction": 7.354766070951872e-05
+      },
+      {
+        "window": 22,
+        "fraction": 5.437691416219017e-05
+      },
+      {
+        "window": 23,
+        "fraction": 2.6338521959255607e-05
+      },
+      {
+        "window": 8,
+        "fraction": 2.6250769440273484e-05
+      },
+      {
+        "window": 7,
+        "fraction": 1.9559013157183686e-05
+      },
+      {
+        "window": 6,
+        "fraction": 4.8405210961301305e-06
+      },
+      {
+        "window": 24,
+        "fraction": 1.290452393884314e-06
+      },
+      {
+        "window": 44,
+        "fraction": 1.9960695036464694e-07
+      },
+      {
+        "window": 25,
+        "fraction": 1.3257467325909074e-07
+      },
+      {
+        "window": 5,
+        "fraction": 1.0616658817974104e-07
+      },
+      {
+        "window": 4,
+        "fraction": 1.6691293256554743e-08
+      },
+      {
+        "window": 46,
+        "fraction": 1.0947237290611392e-08
+      },
+      {
+        "window": 48,
+        "fraction": 1.0847924039571569e-08
+      },
+      {
+        "window": 42,
+        "fraction": 6.163759604871326e-09
+      },
+      {
+        "window": 40,
+        "fraction": 4.890725624200185e-09
+      },
+      {
+        "window": 52,
+        "fraction": 3.536307973033268e-09
+      },
+      {
+        "window": 55,
+        "fraction": 3.1841678748812983e-09
+      },
+      {
+        "window": 56,
+        "fraction": 3.0360222252331643e-09
+      },
+      {
+        "window": 50,
+        "fraction": 2.979993375486624e-09
+      },
+      {
+        "window": 45,
+        "fraction": 2.4908310619297027e-09
+      },
+      {
+        "window": 47,
+        "fraction": 2.4735649851456538e-09
+      },
+      {
+        "window": 49,
+        "fraction": 2.438734650398868e-09
+      },
+      {
+        "window": 38,
+        "fraction": 2.2082387432076674e-09
+      },
+      {
+        "window": 33,
+        "fraction": 2.152789621504283e-09
+      },
+      {
+        "window": 37,
+        "fraction": 1.8114173733211362e-09
+      },
+      {
+        "window": 41,
+        "fraction": 1.8082237795163087e-09
+      },
+      {
+        "window": 2,
+        "fraction": 1.776577001294311e-09
+      },
+      {
+        "window": 0,
+        "fraction": 1.7681081323059177e-09
+      },
+      {
+        "window": 39,
+        "fraction": 1.5033362213979779e-09
+      },
+      {
+        "window": 32,
+        "fraction": 1.3295186866938064e-09
+      },
+      {
+        "window": 35,
+        "fraction": 1.1848752562930363e-09
+      },
+      {
+        "window": 51,
+        "fraction": 1.168480359663359e-09
+      },
+      {
+        "window": 27,
+        "fraction": 1.1050080385990162e-09
+      },
+      {
+        "window": 43,
+        "fraction": 1.0352336812401479e-09
+      },
+      {
+        "window": 36,
+        "fraction": 9.468371876302294e-10
+      },
+      {
+        "window": 28,
+        "fraction": 9.322474439910624e-10
+      },
+      {
+        "window": 53,
+        "fraction": 9.29210383530475e-10
+      },
+      {
+        "window": 54,
+        "fraction": 8.663492772336289e-10
+      },
+      {
+        "window": 57,
+        "fraction": 7.748578376089102e-10
+      },
+      {
+        "window": 31,
+        "fraction": 6.765541425187927e-10
+      },
+      {
+        "window": 3,
+        "fraction": 5.708220431763117e-10
+      },
+      {
+        "window": 29,
+        "fraction": 5.510836932113836e-10
+      },
+      {
+        "window": 58,
+        "fraction": 5.105554561573127e-10
+      },
+      {
+        "window": 59,
+        "fraction": 5.014585484288936e-10
+      },
+      {
+        "window": 26,
+        "fraction": 4.919381453379991e-10
+      },
+      {
+        "window": 30,
+        "fraction": 3.766145846230328e-10
+      },
+      {
+        "window": 1,
+        "fraction": 3.3343683121716777e-10
+      },
+      {
+        "window": 34,
+        "fraction": 1.900736889036936e-10
+      }
+    ],
+    "jarlskog/q3_upper": [
+      {
+        "window": 5,
+        "fraction": 0.13668460053478065
+      },
+      {
+        "window": 6,
+        "fraction": 0.1098027778081766
+      },
+      {
+        "window": 12,
+        "fraction": 0.08961591885529142
+      },
+      {
+        "window": 7,
+        "fraction": 0.08958912034388769
+      },
+      {
+        "window": 11,
+        "fraction": 0.08084547087086898
+      },
+      {
+        "window": 8,
+        "fraction": 0.06805474471254386
+      },
+      {
+        "window": 24,
+        "fraction": 0.061717423440323604
+      },
+      {
+        "window": 10,
+        "fraction": 0.06024217057762096
+      },
+      {
+        "window": 13,
+        "fraction": 0.04625695748698546
+      },
+      {
+        "window": 4,
+        "fraction": 0.03658142887127216
+      },
+      {
+        "window": 21,
+        "fraction": 0.03412240313334744
+      },
+      {
+        "window": 25,
+        "fraction": 0.030478015357827425
+      },
+      {
+        "window": 9,
+        "fraction": 0.025243238266223763
+      },
+      {
+        "window": 19,
+        "fraction": 0.024885530592161018
+      },
+      {
+        "window": 23,
+        "fraction": 0.024839951893676628
+      },
+      {
+        "window": 14,
+        "fraction": 0.023985257210853966
+      },
+      {
+        "window": 22,
+        "fraction": 0.01602924497534289
+      },
+      {
+        "window": 18,
+        "fraction": 0.01077544902974792
+      },
+      {
+        "window": 15,
+        "fraction": 0.00779303729274338
+      },
+      {
+        "window": 26,
+        "fraction": 0.006334429100705114
+      },
+      {
+        "window": 16,
+        "fraction": 0.005792733425770079
+      },
+      {
+        "window": 17,
+        "fraction": 0.005758735251046512
+      },
+      {
+        "window": 3,
+        "fraction": 0.0018633262847156402
+      },
+      {
+        "window": 20,
+        "fraction": 0.001722408294112549
+      },
+      {
+        "window": 27,
+        "fraction": 0.0007317358083758131
+      },
+      {
+        "window": 28,
+        "fraction": 0.00010703720257884671
+      },
+      {
+        "window": 2,
+        "fraction": 8.709972375849682e-05
+      },
+      {
+        "window": 44,
+        "fraction": 4.2721956301038174e-05
+      },
+      {
+        "window": 46,
+        "fraction": 2.343041624045907e-06
+      },
+      {
+        "window": 48,
+        "fraction": 2.3217855687577376e-06
+      },
+      {
+        "window": 42,
+        "fraction": 1.3192319607247016e-06
+      },
+      {
+        "window": 40,
+        "fraction": 1.0467639831394347e-06
+      },
+      {
+        "window": 52,
+        "fraction": 7.568774254448444e-07
+      },
+      {
+        "window": 55,
+        "fraction": 6.815087744688398e-07
+      },
+      {
+        "window": 56,
+        "fraction": 6.498012428801922e-07
+      },
+      {
+        "window": 1,
+        "fraction": 6.46004648539039e-07
+      },
+      {
+        "window": 50,
+        "fraction": 6.378091871727501e-07
+      },
+      {
+        "window": 45,
+        "fraction": 5.331135793978756e-07
+      },
+      {
+        "window": 47,
+        "fraction": 5.294181140053863e-07
+      },
+      {
+        "window": 49,
+        "fraction": 5.21963363376427e-07
+      },
+      {
+        "window": 38,
+        "fraction": 4.726302311084813e-07
+      },
+      {
+        "window": 33,
+        "fraction": 4.60757685350881e-07
+      },
+      {
+        "window": 0,
+        "fraction": 4.1763227776062835e-07
+      },
+      {
+        "window": 37,
+        "fraction": 3.87698392901105e-07
+      },
+      {
+        "window": 41,
+        "fraction": 3.870148667097528e-07
+      },
+      {
+        "window": 29,
+        "fraction": 3.6151338711556194e-07
+      },
+      {
+        "window": 39,
+        "fraction": 3.21759659325294e-07
+      },
+      {
+        "window": 32,
+        "fraction": 2.845743476864141e-07
+      },
+      {
+        "window": 35,
+        "fraction": 2.5359934878323565e-07
+      },
+      {
+        "window": 51,
+        "fraction": 2.500903238752145e-07
+      },
+      {
+        "window": 43,
+        "fraction": 2.215714834351482e-07
+      },
+      {
+        "window": 36,
+        "fraction": 2.0265194675392867e-07
+      },
+      {
+        "window": 53,
+        "fraction": 1.988792741961735e-07
+      },
+      {
+        "window": 54,
+        "fraction": 1.8542508489721843e-07
+      },
+      {
+        "window": 57,
+        "fraction": 1.6585107442493356e-07
+      },
+      {
+        "window": 31,
+        "fraction": 1.4406276924362493e-07
+      },
+      {
+        "window": 59,
+        "fraction": 1.1151597268782616e-07
+      },
+      {
+        "window": 58,
+        "fraction": 1.0910031254583328e-07
+      },
+      {
+        "window": 30,
+        "fraction": 6.736946649086727e-08
+      },
+      {
+        "window": 34,
+        "fraction": 4.0681583090424323e-08
+      }
+    ],
+    "jarlskog/q5_lower": [
+      {
+        "window": 11,
+        "fraction": 0.9597421852526197
+      },
+      {
+        "window": 17,
+        "fraction": 0.03569101907383413
+      },
+      {
+        "window": 12,
+        "fraction": 0.00334108886352127
+      },
+      {
+        "window": 13,
+        "fraction": 0.0005936280234155603
+      },
+      {
+        "window": 16,
+        "fraction": 0.00020864961376886038
+      },
+      {
+        "window": 14,
+        "fraction": 0.0001264966993076563
+      },
+      {
+        "window": 15,
+        "fraction": 0.00012316005659086538
+      },
+      {
+        "window": 18,
+        "fraction": 9.789336520891452e-05
+      },
+      {
+        "window": 19,
+        "fraction": 6.71931817127606e-05
+      },
+      {
+        "window": 20,
+        "fraction": 5.0772473124243076e-06
+      },
+      {
+        "window": 21,
+        "fraction": 1.463602929126621e-06
+      },
+      {
+        "window": 22,
+        "fraction": 1.1122072522827828e-06
+      },
+      {
+        "window": 23,
+        "fraction": 4.1917148386620304e-07
+      },
+      {
+        "window": 7,
+        "fraction": 1.29885466129239e-07
+      },
+      {
+        "window": 9,
+        "fraction": 1.2912136834230618e-07
+      },
+      {
+        "window": 10,
+        "fraction": 1.257069499770423e-07
+      },
+      {
+        "window": 8,
+        "fraction": 1.2111079901621368e-07
+      },
+      {
+        "window": 6,
+        "fraction": 3.9141866833340293e-08
+      },
+      {
+        "window": 44,
+        "fraction": 3.540249286313198e-08
+      },
+      {
+        "window": 24,
+        "fraction": 1.5213563681616763e-08
+      },
+      {
+        "window": 5,
+        "fraction": 1.966503858471759e-09
+      },
+      {
+        "window": 46,
+        "fraction": 1.9416132020670835e-09
+      },
+      {
+        "window": 48,
+        "fraction": 1.9239989022885433e-09
+      },
+      {
+        "window": 42,
+        "fraction": 1.0932107074818052e-09
+      },
+      {
+        "window": 25,
+        "fraction": 1.0156036618503406e-09
+      },
+      {
+        "window": 40,
+        "fraction": 8.67424098671567e-10
+      },
+      {
+        "window": 4,
+        "fraction": 8.447175706876972e-10
+      },
+      {
+        "window": 52,
+        "fraction": 6.272031988292449e-10
+      },
+      {
+        "window": 55,
+        "fraction": 5.647472708923872e-10
+      },
+      {
+        "window": 56,
+        "fraction": 5.384720071309462e-10
+      },
+      {
+        "window": 50,
+        "fraction": 5.285346728416231e-10
+      },
+      {
+        "window": 45,
+        "fraction": 4.4177634462114575e-10
+      },
+      {
+        "window": 47,
+        "fraction": 4.387140155848221e-10
+      },
+      {
+        "window": 49,
+        "fraction": 4.325364717914173e-10
+      },
+      {
+        "window": 38,
+        "fraction": 3.916554819429726e-10
+      },
+      {
+        "window": 33,
+        "fraction": 3.818209662523883e-10
+      },
+      {
+        "window": 37,
+        "fraction": 3.212748379491406e-10
+      },
+      {
+        "window": 41,
+        "fraction": 3.2070841889005055e-10
+      },
+      {
+        "window": 2,
+        "fraction": 3.18554083343088e-10
+      },
+      {
+        "window": 0,
+        "fraction": 3.1360836766029983e-10
+      },
+      {
+        "window": 39,
+        "fraction": 2.6663324975446073e-10
+      },
+      {
+        "window": 32,
+        "fraction": 2.358047993504717e-10
+      },
+      {
+        "window": 27,
+        "fraction": 2.35578830749037e-10
+      },
+      {
+        "window": 35,
+        "fraction": 2.101506872857847e-10
+      },
+      {
+        "window": 51,
+        "fraction": 2.0724287164360337e-10
+      },
+      {
+        "window": 43,
+        "fraction": 1.836101044908892e-10
+      },
+      {
+        "window": 36,
+        "fraction": 1.6793201196906655e-10
+      },
+      {
+        "window": 53,
+        "fraction": 1.6480570396541726e-10
+      },
+      {
+        "window": 28,
+        "fraction": 1.628950866046686e-10
+      },
+      {
+        "window": 54,
+        "fraction": 1.536565938615523e-10
+      },
+      {
+        "window": 57,
+        "fraction": 1.374295817981188e-10
+      },
+      {
+        "window": 31,
+        "fraction": 1.199939404287713e-10
+      },
+      {
+        "window": 29,
+        "fraction": 9.779793468988905e-11
+      },
+      {
+        "window": 58,
+        "fraction": 9.055253510154091e-11
+      },
+      {
+        "window": 59,
+        "fraction": 8.894009423569433e-11
+      },
+      {
+        "window": 30,
+        "fraction": 6.67880280677554e-11
+      },
+      {
+        "window": 3,
+        "fraction": 6.411608335732944e-11
+      },
+      {
+        "window": 1,
+        "fraction": 5.911805996409344e-11
+      },
+      {
+        "window": 26,
+        "fraction": 3.9099923957632495e-11
+      },
+      {
+        "window": 34,
+        "fraction": 3.371166386907048e-11
+      }
+    ],
+    "jarlskog/q5_upper": [
+      {
+        "window": 4,
+        "fraction": 0.2327897381130825
+      },
+      {
+        "window": 2,
+        "fraction": 0.18214601220533014
+      },
+      {
+        "window": 5,
+        "fraction": 0.07129200658036712
+      },
+      {
+        "window": 12,
+        "fraction": 0.058733493890971766
+      },
+      {
+        "window": 11,
+        "fraction": 0.05278416870655841
+      },
+      {
+        "window": 7,
+        "fraction": 0.04992571384831683
+      },
+      {
+        "window": 6,
+        "fraction": 0.04269320700246739
+      },
+      {
+        "window": 8,
+        "fraction": 0.038502070634495025
+      },
+      {
+        "window": 10,
+        "fraction": 0.03757941573222856
+      },
+      {
+        "window": 13,
+        "fraction": 0.03754437183940298
+      },
+      {
+        "window": 3,
+        "fraction": 0.035713618651707586
+      },
+      {
+        "window": 14,
+        "fraction": 0.030756941096407725
+      },
+      {
+        "window": 1,
+        "fraction": 0.029498461016880962
+      },
+      {
+        "window": 15,
+        "fraction": 0.025235931713558687
+      },
+      {
+        "window": 17,
+        "fraction": 0.015695989300900347
+      },
+      {
+        "window": 9,
+        "fraction": 0.014981152326906007
+      },
+      {
+        "window": 16,
+        "fraction": 0.012820499864790266
+      },
+      {
+        "window": 27,
+        "fraction": 0.006534577295323379
+      },
+      {
+        "window": 0,
+        "fraction": 0.0047299388397138925
+      },
+      {
+        "window": 24,
+        "fraction": 0.0034579109263154955
+      },
+      {
+        "window": 28,
+        "fraction": 0.002963671091467066
+      },
+      {
+        "window": 25,
+        "fraction": 0.002574213457374922
+      },
+      {
+        "window": 21,
+        "fraction": 0.002272978743607041
+      },
+      {
+        "window": 29,
+        "fraction": 0.0018714448803192965
+      },
+      {
+        "window": 23,
+        "fraction": 0.0016026356470175555
+      },
+      {
+        "window": 26,
+        "fraction": 0.0011795432834341014
+      },
+      {
+        "window": 22,
+        "fraction": 0.0009736091694648477
+      },
+      {
+        "window": 18,
+        "fraction": 0.0008301921642879229
+      },
+      {
+        "window": 59,
+        "fraction": 0.0005708237634958961
+      },
+      {
+        "window": 19,
+        "fraction": 0.0005411524912750655
+      },
+      {
+        "window": 44,
+        "fraction": 0.0005399515449441191
+      },
+      {
+        "window": 30,
+        "fraction": 0.00037903408005971644
+      },
+      {
+        "window": 20,
+        "fraction": 7.723468512354871e-05
+      },
+      {
+        "window": 46,
+        "fraction": 2.9613085803118072e-05
+      },
+      {
+        "window": 48,
+        "fraction": 2.934443607023985e-05
+      },
+      {
+        "window": 42,
+        "fraction": 1.6673425351553053e-05
+      },
+      {
+        "window": 31,
+        "fraction": 1.6022377973248193e-05
+      },
+      {
+        "window": 40,
+        "fraction": 1.3229775266734785e-05
+      },
+      {
+        "window": 52,
+        "fraction": 9.565974372405711e-06
+      },
+      {
+        "window": 55,
+        "fraction": 8.613737492294451e-06
+      },
+      {
+        "window": 56,
+        "fraction": 8.213489235253427e-06
+      },
+      {
+        "window": 50,
+        "fraction": 8.061102259472486e-06
+      },
+      {
+        "window": 45,
+        "fraction": 6.737882051254363e-06
+      },
+      {
+        "window": 47,
+        "fraction": 6.691176066226767e-06
+      },
+      {
+        "window": 49,
+        "fraction": 6.596957447188698e-06
+      },
+      {
+        "window": 38,
+        "fraction": 5.9734487135990076e-06
+      },
+      {
+        "window": 33,
+        "fraction": 5.804233034506623e-06
+      },
+      {
+        "window": 37,
+        "fraction": 4.9000179729334134e-06
+      },
+      {
+        "window": 41,
+        "fraction": 4.891378817745059e-06
+      },
+      {
+        "window": 39,
+        "fraction": 4.0666350627926065e-06
+      },
+      {
+        "window": 32,
+        "fraction": 3.6408125509513094e-06
+      },
+      {
+        "window": 35,
+        "fraction": 3.205255760418109e-06
+      },
+      {
+        "window": 51,
+        "fraction": 3.1608257046218077e-06
+      },
+      {
+        "window": 43,
+        "fraction": 2.800383727618676e-06
+      },
+      {
+        "window": 36,
+        "fraction": 2.5612667253534303e-06
+      },
+      {
+        "window": 53,
+        "fraction": 2.513583342181948e-06
+      },
+      {
+        "window": 54,
+        "fraction": 2.343527273210815e-06
+      },
+      {
+        "window": 57,
+        "fraction": 2.1779362459628753e-06
+      },
+      {
+        "window": 34,
+        "fraction": 5.143767858085465e-07
+      },
+      {
+        "window": 58,
+        "fraction": 3.783112970257059e-07
+      }
+    ]
+  },
+  "nonlinear_delta_bootstrap": [
+    {
+      "block_entries": "100000",
+      "sigma": "1",
+      "side": "lower",
+      "nonlinear_bootstrap_sd": "0.016559896606857704",
+      "linearized_mcse": "0.020479499612756573",
+      "sd_ratio": "0.8086084582136289",
+      "bootstrap_mean_boundary": "-1.821560906620232",
+      "full_data_boundary": "-1.8233167453678263",
+      "empirical_025": "-1.8505441645274",
+      "empirical_975": "-1.7863394931275116",
+      "replicates": "100"
+    },
+    {
+      "block_entries": "100000",
+      "sigma": "1",
+      "side": "upper",
+      "nonlinear_bootstrap_sd": "0.014243161656378707",
+      "linearized_mcse": "0.015334058995866371",
+      "sd_ratio": "0.9288578881963517",
+      "bootstrap_mean_boundary": "-1.2886833664709252",
+      "full_data_boundary": "-1.2893552413663698",
+      "empirical_025": "-1.3147139363384233",
+      "empirical_975": "-1.2605052832180483",
+      "replicates": "100"
+    },
+    {
+      "block_entries": "100000",
+      "sigma": "3",
+      "side": "lower",
+      "nonlinear_bootstrap_sd": "0.0077855404796531216",
+      "linearized_mcse": "0.00789421454589785",
+      "sd_ratio": "0.986233707531904",
+      "bootstrap_mean_boundary": "-2.2376079519187875",
+      "full_data_boundary": "-2.238425180770077",
+      "empirical_025": "-2.25155061281602",
+      "empirical_975": "-2.2225340970377077",
+      "replicates": "100"
+    },
+    {
+      "block_entries": "100000",
+      "sigma": "3",
+      "side": "upper",
+      "nonlinear_bootstrap_sd": "0.007494667070761571",
+      "linearized_mcse": "0.007879797994151401",
+      "sd_ratio": "0.9511242643941273",
+      "bootstrap_mean_boundary": "-0.927418761531297",
+      "full_data_boundary": "-0.9276469936623477",
+      "empirical_025": "-0.9403247622342799",
+      "empirical_975": "-0.9119828049634958",
+      "replicates": "100"
+    },
+    {
+      "block_entries": "100000",
+      "sigma": "5",
+      "side": "lower",
+      "nonlinear_bootstrap_sd": "0.00438313612388714",
+      "linearized_mcse": "0.005097202063150803",
+      "sd_ratio": "0.8599102153658262",
+      "bootstrap_mean_boundary": "-2.5124496107938032",
+      "full_data_boundary": "-2.5128524049466163",
+      "empirical_025": "-2.520395385363013",
+      "empirical_975": "-2.50384883105624",
+      "replicates": "100"
+    },
+    {
+      "block_entries": "100000",
+      "sigma": "5",
+      "side": "upper",
+      "nonlinear_bootstrap_sd": "0.005067300614860506",
+      "linearized_mcse": "0.00481091065105784",
+      "sd_ratio": "1.0532934370224252",
+      "bootstrap_mean_boundary": "-0.6655648728476942",
+      "full_data_boundary": "-0.6652022543875656",
+      "empirical_025": "-0.6738287457083085",
+      "empirical_975": "-0.6558900733680196",
+      "replicates": "100"
+    },
+    {
+      "block_entries": "200000",
+      "sigma": "1",
+      "side": "lower",
+      "nonlinear_bootstrap_sd": "0.017968332155071553",
+      "linearized_mcse": "0.02077646236070627",
+      "sd_ratio": "0.8648407916188068",
+      "bootstrap_mean_boundary": "-1.8215177020831979",
+      "full_data_boundary": "-1.8233167453678263",
+      "empirical_025": "-1.8572709627436679",
+      "empirical_975": "-1.786128880154378",
+      "replicates": "100"
+    },
+    {
+      "block_entries": "200000",
+      "sigma": "1",
+      "side": "upper",
+      "nonlinear_bootstrap_sd": "0.01706020111102282",
+      "linearized_mcse": "0.01735364164061223",
+      "sd_ratio": "0.9830905503486554",
+      "bootstrap_mean_boundary": "-1.2898338969638063",
+      "full_data_boundary": "-1.2893552413663698",
+      "empirical_025": "-1.3246994788732078",
+      "empirical_975": "-1.2604951468133274",
+      "replicates": "100"
+    },
+    {
+      "block_entries": "200000",
+      "sigma": "3",
+      "side": "lower",
+      "nonlinear_bootstrap_sd": "0.007675528238573889",
+      "linearized_mcse": "0.00798538890714552",
+      "sd_ratio": "0.9611965463204478",
+      "bootstrap_mean_boundary": "-2.2377089513991595",
+      "full_data_boundary": "-2.238425180770077",
+      "empirical_025": "-2.2529742697398043",
+      "empirical_975": "-2.2245192616158707",
+      "replicates": "100"
+    },
+    {
+      "block_entries": "200000",
+      "sigma": "3",
+      "side": "upper",
+      "nonlinear_bootstrap_sd": "0.0072634906874910745",
+      "linearized_mcse": "0.00848287525458697",
+      "sd_ratio": "0.8562533892695717",
+      "bootstrap_mean_boundary": "-0.9276035207501044",
+      "full_data_boundary": "-0.9276469936623477",
+      "empirical_025": "-0.9423555713785997",
+      "empirical_975": "-0.9120147555061507",
+      "replicates": "100"
+    },
+    {
+      "block_entries": "200000",
+      "sigma": "5",
+      "side": "lower",
+      "nonlinear_bootstrap_sd": "0.004373768333080779",
+      "linearized_mcse": "0.00500930935661111",
+      "sd_ratio": "0.8731280146051338",
+      "bootstrap_mean_boundary": "-2.5122128500843726",
+      "full_data_boundary": "-2.5128524049466163",
+      "empirical_025": "-2.5194429856349294",
+      "empirical_975": "-2.50386300224889",
+      "replicates": "100"
+    },
+    {
+      "block_entries": "200000",
+      "sigma": "5",
+      "side": "upper",
+      "nonlinear_bootstrap_sd": "0.004203226686951184",
+      "linearized_mcse": "0.004985860561048934",
+      "sd_ratio": "0.8430293297385962",
+      "bootstrap_mean_boundary": "-0.6655583190956301",
+      "full_data_boundary": "-0.6652022543875656",
+      "empirical_025": "-0.6745187454873844",
+      "empirical_975": "-0.6573203293677818",
+      "replicates": "100"
+    }
+  ]
+}

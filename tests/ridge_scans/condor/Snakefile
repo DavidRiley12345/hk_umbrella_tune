@@ -1,0 +1,58 @@
+from pathlib import Path
+import sys
+
+
+RUNNER_DIR = Path(workflow.basedir).resolve()
+WORKSPACE_DIR = RUNNER_DIR.parent
+SCAN_APP_DIR = WORKSPACE_DIR / "mass_ordering_ridge_scan"
+SCAN_DATA_DIR = SCAN_APP_DIR / "scan_data"
+PLOTS_DIR = SCAN_APP_DIR / "plots"
+RUN_IDS = list(config["runs"].values())
+ORDERINGS = ("NO", "IO")
+
+
+def scan_dir(run_id):
+    return SCAN_DATA_DIR / run_id
+
+
+rule all:
+    input:
+        [str(scan_dir(run_id) / "summary.json") for run_id in RUN_IDS]
+
+
+rule condor_map:
+    input:
+        config=lambda wildcards: str(
+            scan_dir(wildcards.run_id) / f"{wildcards.ordering}.yaml"
+        )
+    output:
+        root=str(SCAN_DATA_DIR / "{run_id}" / "{ordering}.root")
+    params:
+        runner=str(RUNNER_DIR)
+    threads: 1
+    shell:
+        "{sys.executable:q} {params.runner:q}/submit_map.py run "
+        "{wildcards.run_id:q} {wildcards.ordering:q}"
+
+
+rule process_scan:
+    input:
+        no=str(SCAN_DATA_DIR / "{run_id}" / "NO.root"),
+        io=str(SCAN_DATA_DIR / "{run_id}" / "IO.root"),
+        manifest=str(SCAN_DATA_DIR / "{run_id}" / "manifest.json")
+    output:
+        scan_points=str(SCAN_DATA_DIR / "{run_id}" / "scan_points.csv"),
+        profile_ridges=str(SCAN_DATA_DIR / "{run_id}" / "profile_ridges.csv"),
+        summary=str(SCAN_DATA_DIR / "{run_id}" / "summary.json"),
+        ridge_pdf=str(PLOTS_DIR / "mass_ordering_ridge_{run_id}.pdf"),
+        ridge_png=str(PLOTS_DIR / "mass_ordering_ridge_{run_id}.png"),
+        global_pdf=str(PLOTS_DIR / "mass_ordering_ridge_{run_id}_global_minimum.pdf"),
+        global_png=str(PLOTS_DIR / "mass_ordering_ridge_{run_id}_global_minimum.png"),
+        acceptance_pdf=str(PLOTS_DIR / "mass_ordering_flip_acceptance_{run_id}.pdf"),
+        acceptance_png=str(PLOTS_DIR / "mass_ordering_flip_acceptance_{run_id}.png")
+    params:
+        scan_app=str(SCAN_APP_DIR / "ridge_scan.py"),
+        scan_dir=lambda wildcards: str(scan_dir(wildcards.run_id))
+    shell:
+        "conda run --no-capture-output -n mach3_core python "
+        "{params.scan_app:q} --plot-only {params.scan_dir:q}"

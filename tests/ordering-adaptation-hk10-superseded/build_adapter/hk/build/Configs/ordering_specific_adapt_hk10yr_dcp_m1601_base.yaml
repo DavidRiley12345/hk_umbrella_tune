@@ -1,0 +1,258 @@
+General:
+  ## ------ Generic options ------
+  UseSK: true
+  UseND280: false
+
+  OutputFile: "hk_lbl10yr_SPAsimov_gengaussian_umbrella_flip.root"
+  
+  FittingAlgorithm: "MR2T2"
+
+  Seed: 0
+  FakeData: False
+  Asimov: True
+  StatOnly: True
+  RealData: False
+  DataFileName:
+  ## -----------------------------
+
+  ## ------ What SK samples do you want? ------
+  SKSamples: ["Configs/Samples/HK_T2KOA2023/SKtoHK_OA2023_SamplesDefinition_10yrExposure.yaml"]
+  ## ------------------------------------------
+  OscillationParameters: [0.307, 0.528, 0.0218, 7.53e-5, 2.509e-3, -1.601, 295.0, 2.6] ## HK Sensitivity paper asimov degenerate
+
+  Systematics:
+    XsecCovFile: [
+      "Configs/CovObjs/HK_T2KOA2023/HK10yr_XSecLLHTune_Combined_CovMatrix_MOFuncFlip.yaml"
+    ]
+
+    XsecCovName: "xsec_cov"
+
+    # SK Eventrates can be run at Generated, preBANFF or postBANFF tuning
+    # UseGeneratedTune = True && UseBANFFTune = False --> Generated tune
+    # UseGeneratedTune = False && UseBANFFTune = True --> postBANFF tune
+    # UseGeneratedTune = False && UseBANFFTune = False --> preBANFF tune
+    UseGeneratedTune: True
+    UseBANFFTune: False
+
+    GeneratedTuneFile: "Inputs/xsec_2021a_flux_21bv2_Run11_v23_AlphaQ3.root"
+    GeneratedTuneName: "xsec_param_nom"
+
+    BANFFCovMatrixFile: "Inputs/BANFF_Data_PostFitFile_Run11Flux_CorrectedMirroring.root"
+    BANFFMatrixName: "postfit_cov"
+
+    FDCovFile: "Inputs/hk_scaled_sk_errors_yr10.root"
+    FDCovName: "SKJointError_Erec_Total"
+
+    #OscCovFile: ["Configs/CovObjs/OscCov_PDG2021_v2.yaml"]
+    #OscCovName: "osc_cov"
+    #Use "All" to fix all params
+    OscFix: ["baseline", "density"]
+
+    ## ------ Options only for atmospheric fits ------
+    UseXsec: true
+    UseNdDet: true
+    UseSKDet: true
+    UseOsc: false
+
+    NdDetFlat: []
+    NdDetFix: []
+    SKDetFlat: []
+    SKDetFix: []
+    XsecFix: []
+    ## -----------------------------------------------
+
+  Fitter:
+    FitTestLiklihood: False
+
+  ## ------ MCMC options ------
+  ProcessMCMC: No
+
+  MCMC:
+    StartFromPosterior: False #CondorStartFromPosterior
+    PosteriorFile: PosteriorFileName
+    NSteps: 10000000
+    UseReactorConstraint: No
+    AutoSave: 10000
+    Seed: 0
+
+    #StartParameters: [0.307, 0.528, 0.0218, 7.53e-5, 2.509e-3, 1.601, 295.0, 2.6] 
+
+    Multicanonical:
+      Enabled: true
+      Beta: 1.0
+      Spline:
+        SplineMode: False
+        SplineFile: "/home/ppe/d/driley/Projects/umbrella/utils_mcm/output/dcp_spline_NOIO.root"
+      Umbrella:
+        UmbrellaBiasFunction: "generalisedGaussian" # "gaussian","generalisedGaussian","vonMises"
+        UmbrellaMean: -1.507
+        UmbrellaWidth: 0.25
+        UmbrellaNumber: 5 # total number of umbrellas
+        AutoOverlapMode: False # Determine width of biases by calculating to a desired sigma overlap
+        SigmaOverlap: 2
+        FlipWindow: False
+        # If true, we will determine the step scale as a ratio of the normal size of the parameter space to the size of the umbrella
+        UmbrellaAdjustStepScale: True
+        UmbrellaStepScaleFactor: 1.0
+
+    XsecStepScale: 0.01
+    NdDetStepScale: 0.035
+    SKDetStepScale: 0.05
+    OscStepScale: 0.045
+  ## --------------------------
+
+## ------ LLH Scan specific options ------
+LLHScan:
+  # Save individual sample contributions to the LLH
+  LLHScanBySample: false
+  # Don't make LLH for flux or det
+  LLHScanSkipVector: ["b_*", "ndd_*", "NDS_*", "skd_*", "baseline", "density", "sin2th_12", "delm2_12"]
+  # Number of LLH points to scan for each parameter
+  LLHScanPoints: 10
+  # Add physical ranges for special params whose priors/errors may not be well well-defined
+  ScanRanges:
+    delta_cp: [-3.14,3.14]
+    delm2_23: [-0.004, 0.004]
+    sin2th_23: [0.3, 0.7]
+    sin2th_13: [0.01, 0.05]
+
+# Prior/Posterior Predictive settings
+Predictive:
+  Ntoy: 10
+  #Ntoy: 5000
+  #YSP: Burn-In steps are used in multiple apps to discard MCMC steps before the burn-in as the name suggests
+  #YSP: Change this according to your chain's behaviour as some may have larger or fewer burn-in step.
+  BurnInSteps: 200000
+  #Use Full LLH or only sample contribution based on discussion with Asher we almost always only want the sample likelihood
+  FullLLH: false
+  PosteriorFiles: "EMPTY"
+  FixXSec: false
+  FixFlux: false
+  FixDet: false
+  ThrowSKDetCov: false
+  #Turn PriorPredictive to true to throw from xsec prior values
+  #Be careful - if FixXsec is also true, PriorPredictive won't do its job.
+  PriorPredictive: false
+
+LikelihoodOptions:
+  #False means you calculate W2 histogram only during first reweight, advisable for Barlow-Beesto
+  UpdateW2: false
+  #TestStatistic: "Barlow-Beeston"
+  TestStatistic: "Poisson"
+  #TestStatistic: "IceCube"
+
+AdaptionOptions:
+  Settings:
+    # When do we start throwing from our adaptive matrix?
+    StartThrow : 500 #works pretty well, some problems with 2p2h
+    # When do we start putting steps into our adaptive covariance?
+    StartUpdate: 0 #works pretty well, some problems with 2p2h
+    # When do we end updating our covariance?
+    EndUpdate : 40000
+    # How often do we change our matrix throws?
+    UpdateStep : 100
+    SaveNIterations: 10
+    OutputFileName: "burnin_matrix.root"
+    UseRobbinsMonro: True # Do we use this along with adaption
+    TargetAcceptance: 0.234 # Target acceptance rate
+    OrderingParameter: delm2_23
+  Covariance:
+    # So now we list individual matrices, let's just do xsec
+    xsec_cov:
+      # Do we want to adapt this matrix?
+      DoAdaption: true
+      # So we can separate out flux and xsec
+      MatrixBlocks: [ ]
+      # External Settings
+      UseExternalMatrix: false
+      ExternalMatrixFileName: "Test_adapt.root"
+      ExternalMatrixName: "xsec_cov_posfit_matrix"
+      ExternalMeansName: ""
+      MatrixBlocksByName: True
+      ParametersToSkip:
+      - "flux_*"
+      - "skd_*"
+      - "delta_cp"
+      - "delm2_12"
+      - "delm2_23"
+      - "sin2th_23"
+      - "sin2th_13"
+      - "sin2th_12"
+      - "baseline"
+      - "density"
+    nddet_cov:
+      DoAdaption: false
+      # So we can separate out flux and xsec
+      MatrixBlocks: [  ]
+      # External Settings
+      UseExternalMatrix: false
+      ExternalMatrixFileName: ""
+      ExternalMatrixName: ""
+      ExternalMeansName: ""
+    skd_joint:
+      DoAdaption: false
+      # So we can separate out flux and xsec
+      MatrixBlocks: [  ]
+      # External Settings
+      UseExternalMatrix: false
+      ExternalMatrixFileName: ""
+      ExternalMatrixName: ""
+
+# SK Sigma Variation settings
+SigmaVar:
+  SigmaArray: [-3, -1, 0, 1, 3]
+  SkipVector: ["b_*", "ndd_*", "NDS_*", "skd_*", "baseline", "density", "sin2th_12", "delm2_12"]
+
+  PlotByMode: false
+  PlotByChannel: false
+
+  CustomRange:
+
+    Q2_norm_7:                 { "3": 2.0 }
+    P3_2Shell_MF_Norm_O:       { "3": 1.0 }
+
+    SRC_Norm_O:                { "-1": 0.5, "1": 1.5, "3": 2.0 }
+
+    P1_2Shell_MF_PMissShape_O: { "-3": -1.0, "-1": -0.5, "1": 0.5, "3": 1.0 }
+    P3_2Shell_MF_PMissShape_O: { "-3": -1.0, "-1": -0.5, "1": 0.5, "3": 1.0 }
+    SShell_MF_PMissShape_O:    { "-3": -1.0, "-1": -0.5, "1": 0.5, "3": 1.0 }
+    2p2h_shape_C_np:           { "-3": -1.0, "-1": -0.5, "1": 0.5, "3": 1.0 }
+    2p2h_shape_C_NN:           { "-3": -1.0, "-1": -0.5, "1": 0.5, "3": 1.0 }
+    2p2h_shape_O_np:           { "-3": -1.0, "-1": -0.5, "1": 0.5, "3": 1.0 }
+    2p2h_shape_O_NN:           { "-3": -1.0, "-1": -0.5, "1": 0.5, "3": 1.0 }
+    MPi_Multi_TotXSec:         { "-3": -1.0, "-1": -0.5, "1": 0.5, "3": 1.0 }
+    MPi_BY_Vector:             { "-3": -1.0, "-1": -0.5, "1": 0.5, "3": 1.0 }
+    MPi_BY_Axial:              { "-3": -1.0, "-1": -0.5, "1": 0.5, "3": 1.0 }
+
+    MPi_Multi_Shape:           { "-3": 0.0, "-1": 0.25, "1": 0.5, "3": 0.75 }
+
+    Pauli_Blocking_C_nu:       { "-3": -2.0, "3": 2.0 }
+    Pauli_Blocking_O_nu:       { "-3": -2.0, "3": 2.0 }
+    Pauli_Blocking_C_nubar:    { "-3": -2.0, "3": 2.0 }
+    Pauli_Blocking_O_nubar:    { "-3": -2.0, "3": 2.0 }
+
+    Optical_Potential_C:       { "-3": 0.0, "-1": 0.25, "1": 0.5, "3": 0.75 }
+    Optical_Potential_O:       { "-3": 0.0, "-1": 0.25, "1": 0.5, "3": 0.75 }
+    2p2h_Edep_lowEnu:          { "-3": 0.0, "-1": 0.25, "1": 0.5, "3": 0.75 }
+    2p2h_Edep_highEnu:         { "-3": 0.0, "-1": 0.25, "1": 0.5, "3": 0.75 }
+    2p2h_Edep_lowEnubar:       { "-3": 0.0, "-1": 0.25, "1": 0.5, "3": 0.75 }
+    2p2h_Edep_highEnubar:      { "-3": 0.0, "-1": 0.25, "1": 0.5, "3": 0.75 }
+    RS_Delta_Decay:            { "-3": 0.0, "-1": 0.25, "1": 0.5, "3": 0.75 }
+    Alpha_q3:                  { "-3": 0.0, "-1": 0.25, "1": 0.5, "3": 0.75 }
+
+    ISO_BKG:                   { "-3": 0.691, "3": 1.909 }
+
+    RES_Eb_C_numu:             { "-3": 0.0, "-1": 12.5, "1": 37.5, "3": 50.0 }
+    RES_Eb_O_numu:             { "-3": 0.0, "-1": 12.5, "1": 37.5, "3": 50.0 }
+    RES_Eb_C_numubar:          { "-3": 0.0, "-1": 12.5, "1": 37.5, "3": 50.0 }
+    RES_Eb_O_numubar:          { "-3": 0.0, "-1": 12.5, "1": 37.5, "3": 50.0 }
+
+    Nucleon_FSI:               { "-3": -0.467, "-1": -0.3, "1": 0.3, "3": 0.467 }
+
+    CC_Misc:                   { "-3": 0.0, "-1": 1.5, "1": 2.5, "3": 4.0 }
+    NC_Coh:                    { "-3": 0.0, "-1": 1.5, "1": 2.5, "3": 4.0 }
+
+    EB_dial_C_nu:              { "-3": -10.0, "-1": -6.0, "1": 6.0, "3": 15.0 }
+    EB_dial_C_nubar:           { "-3": -10.0, "-1": -6.0, "1": 6.0, "3": 15.0 }
+    EB_dial_O_nu:              { "-3": -10.0, "-1": -6.0, "1": 6.0, "3": 15.0 }
+    EB_dial_O_nubar:           { "-3": -10.0, "-1": -6.0, "1": 6.0, "3": 15.0 }
