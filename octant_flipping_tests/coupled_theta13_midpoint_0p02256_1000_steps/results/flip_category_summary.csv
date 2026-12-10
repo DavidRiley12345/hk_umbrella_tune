@@ -1,0 +1,5 @@
+flip_mask,category,proposals,accepted,acceptance,ordering_changes,accepted_ordering_changes,octant_crossings_excluding_first,accepted_octant_crossings_excluding_first
+0,Neither,268,61,0.22761194029850745,0,0,68,19
+1,Ordering only,223,0,0.0,223,0,53,0
+2,Octant only,256,67,0.26171875,0,0,165,39
+3,Both,253,0,0.0,253,0,163,0

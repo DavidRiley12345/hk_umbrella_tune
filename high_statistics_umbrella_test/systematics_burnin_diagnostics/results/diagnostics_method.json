@@ -1,0 +1,27 @@
+{
+  "selection": "All 200000 saved steps per completed systematics burn-in; no thinning.",
+  "completed": [
+    {
+      "policy": "systematics_policy_exclude_flips",
+      "window_degrees": -90
+    },
+    {
+      "policy": "systematics_policy_exclude_flips",
+      "window_degrees": 0
+    },
+    {
+      "policy": "systematics_policy_exclude_flips",
+      "window_degrees": 90
+    },
+    {
+      "policy": "systematics_policy_include_same_order_flips",
+      "window_degrees": -90
+    }
+  ],
+  "oscillations": "Existing plotter's parameter labels and normalized_acf; delta_cp circular, lags 0-5000.",
+  "caution": "Adaptive burn-in is nonstationary: histograms and ACF are descriptive, not posterior or convergence estimates.",
+  "acceptance": "5,000-step nonoverlapping bins; eligibility is policy-specific and 23% target applies only to eligible proposals.",
+  "rm_active": "Stored steps >100000; global scales are recorded before each step's adaptive update.",
+  "delta_sigma": "Square root of xsec frozen matrix diagonal at index 130, delta_cp.",
+  "missing": "Include-same-order windows 0 and +90 degrees have no completed burn-in."
+}

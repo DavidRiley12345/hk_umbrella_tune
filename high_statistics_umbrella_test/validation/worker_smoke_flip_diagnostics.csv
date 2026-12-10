@@ -1,0 +1,9 @@
+chain,source_ordering,proposed_ordering,flip_gates,accepted,rejected,proposals,acceptance_fraction
+/project/6008045/driley/umbrella_stat_only_adaptive/tests/worker_smoke/burnin_window_0.root,NO,NO,none,6,28,34,0.17647058823529413
+/project/6008045/driley/umbrella_stat_only_adaptive/tests/worker_smoke/burnin_window_0.root,NO,NO,theta23,5,24,29,0.1724137931034483
+/project/6008045/driley/umbrella_stat_only_adaptive/tests/worker_smoke/burnin_window_0.root,NO,IO,ordering,0,20,20,0.0
+/project/6008045/driley/umbrella_stat_only_adaptive/tests/worker_smoke/burnin_window_0.root,NO,IO,ordering+theta23,0,17,17,0.0
+/project/6008045/driley/umbrella_stat_only_adaptive/tests/worker_smoke/parallel_window_0_job_0.root,NO,NO,none,11,7,18,0.6111111111111112
+/project/6008045/driley/umbrella_stat_only_adaptive/tests/worker_smoke/parallel_window_0_job_0.root,NO,NO,theta23,4,19,23,0.17391304347826086
+/project/6008045/driley/umbrella_stat_only_adaptive/tests/worker_smoke/parallel_window_0_job_0.root,NO,IO,ordering,0,31,31,0.0
+/project/6008045/driley/umbrella_stat_only_adaptive/tests/worker_smoke/parallel_window_0_job_0.root,NO,IO,ordering+theta23,0,28,28,0.0

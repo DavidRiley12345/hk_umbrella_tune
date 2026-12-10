@@ -1,4 +1,21 @@
-> Historical copy of the root-level `status.md`, preserved in commit `52d5fd3`. Commands and relative paths may refer to the original location.
+## Current update: coupled octant flip, 2026-12-10
+
+**For future agents:** the user wants to move forward with the coupled
+`sin2th_23`-`sin2th_13` flip; consider it for future octant-flip studies.
+In matched 1,000-step stat-only pilots, octant-only gate acceptance rose
+from 32/256 (12.5%) to 67/256 (26.2%); accepted crossings of
+`sin2th_23 = 0.5` rose from 10/181 proposed crossings to 39/165. Ordering
+flips remained unaccepted. See the [pilot report](coupled_theta13_octant_flip_pilot_report.md)
+for the midpoint estimate, configurations, plots, and limitations.
+
+This is not a convergence or production-validity test. Check reversibility
+and any required Hastings correction for the complete proposal kernel,
+then repeat longer comparisons with independent seeds and starting points.
+The [non-finite ordering-flip bug](bug_report_nonfinite_functional_ordering_flip.md)
+remains separate and unresolved.
+
+> The following is a historical copy of the root-level `status.md`, preserved
+> in commit `52d5fd3`. Commands and relative paths may refer to the original location.
 
 # Umbrella Sampling Allocation
 

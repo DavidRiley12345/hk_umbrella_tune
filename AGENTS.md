@@ -34,13 +34,11 @@
 - Check that covariance collection, adaptive throws, adaptation end and chain
   end form the intended schedule. Do not silently substitute reference
   defaults or infer a new schedule from an inconsistent one.
-- For this workspace the isolated feature builds are
-  `mach3-core/build-ordering-adaptation/` and
-  `mach3-hk/build/ordering-adaptation/`. HK's `MaCh3_DIR` and
-  `NuOscillator_DIR` point to the feature core build root containing the
-  package configs and target exports, not incomplete installed subdirectories.
-  Verify runtime library resolution; a source branch does not identify which
-  libraries an existing executable loads. Preserve the baseline builds.
+- For this workspace use the existing `mach3-core/build/` and `mach3-hk/build/`
+  directories. HK's `MaCh3_DIR` and `NuOscillator_DIR` point to the core build
+  root containing the package configs and target exports. Verify runtime
+  library resolution; a source branch does not identify which libraries an
+  existing executable loads.
 
 ## Analysis pitfalls
 

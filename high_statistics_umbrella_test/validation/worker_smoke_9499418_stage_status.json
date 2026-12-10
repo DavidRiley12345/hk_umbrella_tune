@@ -1,0 +1,47 @@
+{
+  "stage": "burnin",
+  "scheduler": "slurm",
+  "job_id": "9499418",
+  "expected_task_ids": [
+    0
+  ],
+  "completed_task_ids": [],
+  "failed_tasks": [
+    {
+      "task_id": 0,
+      "reasons": [
+        "slurm_state=FAILED",
+        "slurm_exit_code=134:0",
+        "runtime_exit_code=134",
+        "missing_output_file"
+      ],
+      "window_id": 0,
+      "scheduler": {
+        "state": "FAILED",
+        "exit_code": "134:0"
+      },
+      "runtime": {
+        "run_type": "burnin",
+        "job": 0,
+        "exit_code": 134,
+        "success": false,
+        "config_file": "/home/driley/Projects-HK-MaCh3/hk_umbrella_tune/mach3-hk/build/Configs/temp_configs/high_statistics_worker_smoke/tempConfig_burnin_0.yaml",
+        "output_file": "/project/6008045/driley/umbrella_stat_only_adaptive/tests/worker_smoke/burnin_window_0.root",
+        "output_exists": false,
+        "output_parent": "/project/6008045/driley/umbrella_stat_only_adaptive/tests/worker_smoke"
+      },
+      "classification": {
+        "type": "unknown",
+        "summary": "slurm_state=FAILED, slurm_exit_code=134:0, runtime_exit_code=134, missing_output_file",
+        "log_paths": {
+          "stdout": "/home/driley/Projects-HK-MaCh3/hk_umbrella_tune/MaCh3-batch-manager/runners/high_statistics_worker_smoke/screen_output/output_burnin_0.txt",
+          "stderr": "/home/driley/Projects-HK-MaCh3/hk_umbrella_tune/MaCh3-batch-manager/runners/high_statistics_worker_smoke/errors/error_burnin_0.err"
+        }
+      }
+    }
+  ],
+  "passed": false,
+  "failed_windows": [
+    0
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "source": "/project/6008045/driley/umbrella_stat_only_adaptive/tests",
+  "plotter": "/home/driley/Projects-HK-MaCh3/hk_umbrella_tune/scripts/core-scripts/plot_oscillation_diagnostics.py",
+  "selection": "All 200000 burn-in and 20000 continuation entries; no thinning or exclusion.",
+  "handoff_axis": "Continuation stored steps repeat burn-in final step; plot adds one for display.",
+  "rhat": "Ordinary unsplit, unranked R-hat over five frozen chains sharing a starting state; sample variances, no folding.",
+  "delta_cp": "Window-centered wrapped degrees; undefined R-hat at display seam; circular ACF.",
+  "acf": "Existing plotter normalized_acf, circular for delta_cp, lags 0-5000; constant chains undefined.",
+  "rm_active": "Stored steps >100000 and <200000; scale is recorded before that step's adaptive update.",
+  "eligible": "Same valid source and target ordering; additionally mask==0 for exclude policy.",
+  "target": "23% pertains to eligible proposals, not total acceptance.",
+  "scale": "Last recorded xsec global scale; frozen diagonal sigma includes individual/global scales.",
+  "caution": "Same-window continuations share an initial state; results do not prove convergence. Hastings issue remains unresolved."
+}

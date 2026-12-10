@@ -1,0 +1,481 @@
+General:
+  UseSK: true
+  UseND280: false
+  OutputFile: "/project/6008045/driley/umbrella_stat_only_adaptive/tests/pipeline_60_windows/parallel_window_17_job_3.root"
+  FittingAlgorithm: MR2T2
+  Seed: 800106
+  FakeData: false
+  Asimov: true
+  StatOnly: true
+  RealData: false
+  DataFileName: null
+  SKSamples:
+  - Configs/Samples/HK_T2KOA2023/SKtoHK_OA2023_SamplesDefinition_10yrExposure.yaml
+  OscillationParameters:
+  - 0.307
+  - 0.528
+  - 0.0218
+  - 7.53e-05
+  - 0.002509
+  - -1.601
+  - 295.0
+  - 2.6
+  Systematics:
+    XsecCovFile:
+    - /home/driley/Projects-HK-MaCh3/hk_umbrella_tune/high_statistics_umbrella_test/HK10_stat_only_reference_covariance_pilot_osc_scales.yaml
+    XsecCovName: xsec_cov
+    UseGeneratedTune: true
+    UseBANFFTune: false
+    GeneratedTuneFile: Inputs/xsec_2021a_flux_21bv2_Run11_v23_AlphaQ3.root
+    GeneratedTuneName: xsec_param_nom
+    BANFFCovMatrixFile: Inputs/BANFF_Data_PostFitFile_Run11Flux_CorrectedMirroring.root
+    BANFFMatrixName: postfit_cov
+    FDCovFile: Inputs/SKJointErrorMatrix_OA2023_V1_erec.root
+    FDCovName: SKJointError_Erec_Total
+    OscFix:
+    - baseline
+    - density
+    UseXsec: true
+    UseNdDet: true
+    UseSKDet: true
+    UseOsc: false
+    NdDetFlat: []
+    NdDetFix: []
+    SKDetFlat: []
+    SKDetFix: []
+    XsecFix: []
+  Fitter:
+    FitTestLiklihood: false
+  ProcessMCMC: false
+  MCMC:
+    StartFromPosterior: True
+    PosteriorFile: "/project/6008045/driley/umbrella_stat_only_adaptive/tests/pipeline_60_windows/burnin_window_17.root"
+    NSteps: 100
+    InitializeCurrentLikelihood: true
+    UseReactorConstraint: false
+    AutoSave: 10
+    Seed: 800106
+    Multicanonical:
+      Enabled: true
+      Beta: 1.0
+      Spline:
+        SplineMode: false
+        SplineFile: /home/ppe/d/driley/Projects/umbrella/utils_mcm/output/dcp_spline_NOIO.root
+      Umbrella:
+        UmbrellaBiasFunction: generalisedGaussian
+        UmbrellaMean: -1.361356816555577
+        UmbrellaWidth: 0.25
+        UmbrellaNumber: 60
+        AutoOverlapMode: false
+        SigmaOverlap: 2
+        FlipWindow: false
+        UmbrellaAdjustStepScale: False
+        UmbrellaStepScaleFactor: 1.0
+    StartParameters: [0.307, 0.528, 0.0218, 7.53e-05, 0.002509, -1.601, 295.0, 2.6]
+    XsecStepScale: 0.01
+    NdDetStepScale: 0.035
+    SKDetStepScale: 0.05
+    OscStepScale: 0.045
+LLHScan:
+  LLHScanBySample: false
+  LLHScanSkipVector:
+  - b_*
+  - ndd_*
+  - NDS_*
+  - skd_*
+  - baseline
+  - density
+  - sin2th_12
+  - delm2_12
+  LLHScanPoints: 10
+  ScanRanges:
+    delta_cp:
+    - -3.14
+    - 3.14
+    delm2_23:
+    - -0.004
+    - 0.004
+    sin2th_23:
+    - 0.3
+    - 0.7
+    sin2th_13:
+    - 0.01
+    - 0.05
+Predictive:
+  Ntoy: 10
+  BurnInSteps: 200000
+  FullLLH: false
+  PosteriorFiles: EMPTY
+  FixXSec: false
+  FixFlux: false
+  FixDet: false
+  ThrowSKDetCov: false
+  PriorPredictive: false
+LikelihoodOptions:
+  UpdateW2: false
+  TestStatistic: Poisson
+AdaptionOptions:
+  Settings:
+    StartThrow: 20
+    StartUpdate: 1
+    EndUpdate: 100
+    UpdateStep: 10
+    SaveNIterations: 1
+    OutputFileName: Test_adapt2.root
+    UseRobbinsMonro: true
+    TargetAcceptance: 0.23
+    OrderingParameter: delm2_23
+    SharedOrderingScale: true
+    ExcludeTriggeredFlips: true
+    SaveFinalProposalMatrix: true
+    FlipDiagnosticGroups:
+    - delm2_23
+    - sin2th_23
+  Covariance:
+    xsec_cov:
+      DoAdaption: False
+      MatrixBlocks: []
+      UseExternalMatrix: True
+      ExternalMatrixFileName: "/project/6008045/driley/umbrella_stat_only_adaptive/tests/pipeline_60_windows/burnin_matrix_17.root"
+      ExternalMatrixName: xsec_cov_frozen_matrix
+      ExternalMatrixIncludesIndividualScales: true
+      ExternalMeansName: ''
+      MatrixBlocksByName: true
+      ParametersToSkip:
+      - flux_numode_numu_E_0.0_0.4
+      - flux_numode_numu_E_0.4_0.5
+      - flux_numode_numu_E_0.5_0.6
+      - flux_numode_numu_E_0.6_0.7
+      - flux_numode_numu_E_0.7_1.0
+      - flux_numode_numu_E_1.0_1.5
+      - flux_numode_numu_E_1.5_2.5
+      - flux_numode_numu_E_2.5_3.5
+      - flux_numode_numu_E_3.5_5.0
+      - flux_numode_numu_E_5.0_7.0
+      - flux_numode_numu_E_7.0_30.0
+      - flux_numode_numub_E_0.0_0.7
+      - flux_numode_numub_E_0.7_1.0
+      - flux_numode_numub_E_1.0_1.5
+      - flux_numode_numub_E_1.5_2.5
+      - flux_numode_numub_E_2.5_30.0
+      - flux_numode_nue_E_0.0_0.5
+      - flux_numode_nue_E_0.5_0.7
+      - flux_numode_nue_E_0.7_0.8
+      - flux_numode_nue_E_0.8_1.5
+      - flux_numode_nue_E_1.5_2.5
+      - flux_numode_nue_E_2.5_4.0
+      - flux_numode_nue_E_4.0_30.0
+      - flux_numode_nueb_E_0.0_2.5
+      - flux_numode_nueb_E_2.5_30.0
+      - flux_nubarmode_numu_E_0.0_0.7
+      - flux_nubarmode_numu_E_0.7_1.0
+      - flux_nubarmode_numu_E_1.0_1.5
+      - flux_nubarmode_numu_E_1.5_2.5
+      - flux_nubarmode_numu_E_2.5_30.0
+      - flux_nubarmode_numub_E_0.0_0.4
+      - flux_nubarmode_numub_E_0.4_0.5
+      - flux_nubarmode_numub_E_0.5_0.6
+      - flux_nubarmode_numub_E_0.6_0.7
+      - flux_nubarmode_numub_E_0.7_1.0
+      - flux_nubarmode_numub_E_1.0_1.5
+      - flux_nubarmode_numub_E_1.5_2.5
+      - flux_nubarmode_numub_E_2.5_3.5
+      - flux_nubarmode_numub_E_3.5_5.0
+      - flux_nubarmode_numub_E_5.0_7.0
+      - flux_nubarmode_numub_E_7.0_30.0
+      - flux_nubarmode_nue_E_0.0_2.5
+      - flux_nubarmode_nue_E_2.5_30.0
+      - flux_nubarmode_nueb_E_0.0_0.5
+      - flux_nubarmode_nueb_E_0.5_0.7
+      - flux_nubarmode_nueb_E_0.7_0.8
+      - flux_nubarmode_nueb_E_0.8_1.5
+      - flux_nubarmode_nueb_E_1.5_2.5
+      - flux_nubarmode_nueb_E_2.5_4.0
+      - flux_nubarmode_nueb_E_4.0_30.0
+      - MAQE
+      - PShell_MF_Norm_C
+      - SShell_MF_Norm_C
+      - SRC_Norm_C
+      - PShell_MF_PMissShape_C
+      - SShell_MF_PMissShape_C
+      - P1_2Shell_MF_Norm_O
+      - P3_2Shell_MF_Norm_O
+      - SShell_MF_Norm_O
+      - SRC_Norm_O
+      - P1_2Shell_MF_PMissShape_O
+      - P3_2Shell_MF_PMissShape_O
+      - SShell_MF_PMissShape_O
+      - Pauli_Blocking_C_nu
+      - Pauli_Blocking_O_nu
+      - Pauli_Blocking_C_nubar
+      - Pauli_Blocking_O_nubar
+      - Optical_Potential_C
+      - Optical_Potential_O
+      - 2p2h_Edep_lowEnu
+      - 2p2h_Edep_highEnu
+      - 2p2h_Edep_lowEnubar
+      - 2p2h_Edep_highEnubar
+      - PNNN_Shape
+      - 2p2h_shape_C_np
+      - 2p2h_shape_C_NN
+      - 2p2h_shape_O_np
+      - 2p2h_shape_O_NN
+      - CA5
+      - MARES
+      - ISO_BKG_LowPPi
+      - ISO_BKG
+      - RES_Eb_C_numu
+      - RES_Eb_O_numu
+      - RES_Eb_C_numubar
+      - RES_Eb_O_numubar
+      - RS_Delta_Decay
+      - FEFQE
+      - FEFQEH
+      - FEFINEL
+      - FEFABS
+      - FEFCX
+      - FEFCXH
+      - Nucleon_FSI
+      - MPi_Multi_TotXSec
+      - MPi_BY_Vector
+      - MPi_BY_Axial
+      - MPi_Multi_Shape
+      - CC_BY_DIS
+      - Q2_norm_5
+      - Q2_norm_6
+      - Q2_norm_7
+      - 2p2h_norm_nu
+      - 2p2h_norm_nubar
+      - 2p2h_normCtoO
+      - SPP_Pi0Norm_numu
+      - SPP_Pi0Norm_numubar
+      - CC_Coh_C
+      - CC_Coh_O
+      - CC_DIS_MultPi_Norm_Nu
+      - CC_DIS_MultPi_Norm_Nubar
+      - CC_Misc
+      - NC_Coh
+      - NC_1gamma
+      - NC_other_near
+      - NC_other_far
+      - CC_norm_nu
+      - CC_norm_nubar
+      - nue_numu
+      - nuebar_numubar
+      - EB_dial_C_nu
+      - EB_dial_C_nubar
+      - EB_dial_O_nu
+      - EB_dial_O_nubar
+      - Alpha_q3
+      - sin2th_12
+      - sin2th_23
+      - sin2th_13
+      - delm2_12
+      - delm2_23
+      - baseline
+      - density
+    nddet_cov:
+      DoAdaption: false
+      MatrixBlocks: []
+      UseExternalMatrix: false
+      ExternalMatrixFileName: ''
+      ExternalMatrixName: ''
+      ExternalMeansName: ''
+    skd_joint:
+      DoAdaption: false
+      MatrixBlocks: []
+      UseExternalMatrix: false
+      ExternalMatrixFileName: ''
+      ExternalMatrixName: ''
+SigmaVar:
+  SigmaArray:
+  - -3
+  - -1
+  - 0
+  - 1
+  - 3
+  SkipVector:
+  - b_*
+  - ndd_*
+  - NDS_*
+  - skd_*
+  - baseline
+  - density
+  - sin2th_12
+  - delm2_12
+  PlotByMode: false
+  PlotByChannel: false
+  CustomRange:
+    Q2_norm_7:
+      '3': 2.0
+    P3_2Shell_MF_Norm_O:
+      '3': 1.0
+    SRC_Norm_O:
+      '-1': 0.5
+      '1': 1.5
+      '3': 2.0
+    P1_2Shell_MF_PMissShape_O:
+      '-3': -1.0
+      '-1': -0.5
+      '1': 0.5
+      '3': 1.0
+    P3_2Shell_MF_PMissShape_O:
+      '-3': -1.0
+      '-1': -0.5
+      '1': 0.5
+      '3': 1.0
+    SShell_MF_PMissShape_O:
+      '-3': -1.0
+      '-1': -0.5
+      '1': 0.5
+      '3': 1.0
+    2p2h_shape_C_np:
+      '-3': -1.0
+      '-1': -0.5
+      '1': 0.5
+      '3': 1.0
+    2p2h_shape_C_NN:
+      '-3': -1.0
+      '-1': -0.5
+      '1': 0.5
+      '3': 1.0
+    2p2h_shape_O_np:
+      '-3': -1.0
+      '-1': -0.5
+      '1': 0.5
+      '3': 1.0
+    2p2h_shape_O_NN:
+      '-3': -1.0
+      '-1': -0.5
+      '1': 0.5
+      '3': 1.0
+    MPi_Multi_TotXSec:
+      '-3': -1.0
+      '-1': -0.5
+      '1': 0.5
+      '3': 1.0
+    MPi_BY_Vector:
+      '-3': -1.0
+      '-1': -0.5
+      '1': 0.5
+      '3': 1.0
+    MPi_BY_Axial:
+      '-3': -1.0
+      '-1': -0.5
+      '1': 0.5
+      '3': 1.0
+    MPi_Multi_Shape:
+      '-3': 0.0
+      '-1': 0.25
+      '1': 0.5
+      '3': 0.75
+    Pauli_Blocking_C_nu:
+      '-3': -2.0
+      '3': 2.0
+    Pauli_Blocking_O_nu:
+      '-3': -2.0
+      '3': 2.0
+    Pauli_Blocking_C_nubar:
+      '-3': -2.0
+      '3': 2.0
+    Pauli_Blocking_O_nubar:
+      '-3': -2.0
+      '3': 2.0
+    Optical_Potential_C:
+      '-3': 0.0
+      '-1': 0.25
+      '1': 0.5
+      '3': 0.75
+    Optical_Potential_O:
+      '-3': 0.0
+      '-1': 0.25
+      '1': 0.5
+      '3': 0.75
+    2p2h_Edep_lowEnu:
+      '-3': 0.0
+      '-1': 0.25
+      '1': 0.5
+      '3': 0.75
+    2p2h_Edep_highEnu:
+      '-3': 0.0
+      '-1': 0.25
+      '1': 0.5
+      '3': 0.75
+    2p2h_Edep_lowEnubar:
+      '-3': 0.0
+      '-1': 0.25
+      '1': 0.5
+      '3': 0.75
+    2p2h_Edep_highEnubar:
+      '-3': 0.0
+      '-1': 0.25
+      '1': 0.5
+      '3': 0.75
+    RS_Delta_Decay:
+      '-3': 0.0
+      '-1': 0.25
+      '1': 0.5
+      '3': 0.75
+    Alpha_q3:
+      '-3': 0.0
+      '-1': 0.25
+      '1': 0.5
+      '3': 0.75
+    ISO_BKG:
+      '-3': 0.691
+      '3': 1.909
+    RES_Eb_C_numu:
+      '-3': 0.0
+      '-1': 12.5
+      '1': 37.5
+      '3': 50.0
+    RES_Eb_O_numu:
+      '-3': 0.0
+      '-1': 12.5
+      '1': 37.5
+      '3': 50.0
+    RES_Eb_C_numubar:
+      '-3': 0.0
+      '-1': 12.5
+      '1': 37.5
+      '3': 50.0
+    RES_Eb_O_numubar:
+      '-3': 0.0
+      '-1': 12.5
+      '1': 37.5
+      '3': 50.0
+    Nucleon_FSI:
+      '-3': -0.467
+      '-1': -0.3
+      '1': 0.3
+      '3': 0.467
+    CC_Misc:
+      '-3': 0.0
+      '-1': 1.5
+      '1': 2.5
+      '3': 4.0
+    NC_Coh:
+      '-3': 0.0
+      '-1': 1.5
+      '1': 2.5
+      '3': 4.0
+    EB_dial_C_nu:
+      '-3': -10.0
+      '-1': -6.0
+      '1': 6.0
+      '3': 15.0
+    EB_dial_C_nubar:
+      '-3': -10.0
+      '-1': -6.0
+      '1': 6.0
+      '3': 15.0
+    EB_dial_O_nu:
+      '-3': -10.0
+      '-1': -6.0
+      '1': 6.0
+      '3': 15.0
+    EB_dial_O_nubar:
+      '-3': -10.0
+      '-1': -6.0
+      '1': 6.0
+      '3': 15.0

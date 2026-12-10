@@ -1,0 +1,674 @@
+{
+  "source": "/project/6008045/driley/umbrella_stat_only_adaptive/tests/pipeline_60_windows",
+  "windows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+  ],
+  "parallel_jobs": 5,
+  "lengths": [
+    {
+      "window": 0,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 1,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 2,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 3,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 4,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 5,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 6,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 7,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 8,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 9,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 10,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 11,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 12,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 13,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 14,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 15,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 16,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 17,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 18,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 19,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 20,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 21,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 22,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 23,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 24,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 25,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 26,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 27,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 28,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 29,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 30,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 31,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 32,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 33,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 34,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 35,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 36,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 37,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 38,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 39,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 40,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 41,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 42,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 43,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 44,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 45,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 46,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 47,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 48,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 49,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 50,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 51,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 52,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 53,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 54,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 55,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 56,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 57,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 58,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    },
+    {
+      "window": 59,
+      "burnin_entries": 100,
+      "parallel_entries": 100,
+      "markers": [
+        1,
+        20,
+        100
+      ]
+    }
+  ],
+  "all_entries_used": true,
+  "display": "Side-by-side time axes; parallel axis is expanded. Last burn-in sample connected to each first production sample.",
+  "stored_step": "The first parallel sample is displayed one step after the last burn-in entry, even if stored step numbers overlap.",
+  "delta_cp": "Principal circular offset from embedded umbrella centre in radians; traces break at +/-pi seam.",
+  "adaptation": "Markers taken from each burn-in's embedded configuration; parallel adaptation disabled.",
+  "start_differences": "First production row need not equal last burn-in row; differences recorded separately."
+}

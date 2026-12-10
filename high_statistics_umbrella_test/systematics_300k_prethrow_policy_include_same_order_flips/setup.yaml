@@ -1,0 +1,27 @@
+batch_dir: high_statistics_systematics_300k_prethrow_policy_include_same_order_flips
+mach3_experiment_dir: /home/driley/Projects-HK-MaCh3/hk_umbrella_tune/mach3-hk
+mach3_core_dir: /home/driley/Projects-HK-MaCh3/hk_umbrella_tune/mach3-core
+fit_executable: JointFit
+scheduler: slurm
+slurm_account: rpp-blairt2k
+env_type: venv
+venv_path: /home/driley/.virtualenv/mach3_batch
+job_description: Systematics 300k pre-throw include_same_order_flips burn-in
+email: d.riley.1@research.gla.ac.uk
+parallel_jobs: 5
+batch_name: umbrella_syst_300k_include_same_order_flips
+base_config_file: /home/driley/Projects-HK-MaCh3/hk_umbrella_tune/high_statistics_umbrella_test/systematics_300k_prethrow_policy_include_same_order_flips/base_jointfit.yaml
+testing_mode: false
+umbrella_enabled: true
+umbrella_burnin_only: true
+umbrella_centers: -90 0 90
+umbrella_overlap: 0.3
+umbrella_beta: 1.0
+umbrella_burnin_steps: 400000
+umbrella_parallel_per_window: 5
+umbrella_parallel_steps: 20000
+umbrella_seed_base: 940000
+umbrella_output_dir: /project/6008045/driley/umbrella_stat_only_adaptive/tests/systematics_300k_prethrow_policy_include_same_order_flips
+copy_option: 1
+quick_check_enabled: false
+umbrella_processing_enabled: false

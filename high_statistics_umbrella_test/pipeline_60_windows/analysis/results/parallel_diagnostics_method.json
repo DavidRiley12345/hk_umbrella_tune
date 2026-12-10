@@ -1,0 +1,12 @@
+{
+  "source": "/project/6008045/driley/umbrella_stat_only_adaptive/tests/pipeline_60_windows",
+  "plotter": "/home/driley/Projects-HK-MaCh3/hk_umbrella_tune/scripts/core-scripts/plot_oscillation_diagnostics.py",
+  "windows": 60,
+  "chains_per_window": 5,
+  "entries_per_chain": 100,
+  "selection": "All saved continuation entries; burn-in excluded; no thinning",
+  "rhat": "Ordinary unsplit, unranked R-hat using sample within-chain variance; no folding.",
+  "delta_cp": "Wrapped window-centered coordinate in degrees for trace/histogram/R-hat; circular ACF. R-hat undefined if samples span or cross the display seam.",
+  "acf": "Existing plotter normalized_acf; lags 0-49; constant chains have undefined ACF.",
+  "caution": "Chains share a burn-in endpoint, remain in normal ordering, and are only 100 steps; do not infer convergence from these values."
+}

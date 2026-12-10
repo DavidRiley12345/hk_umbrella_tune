@@ -1,0 +1,27 @@
+batch_dir: octant_proposal_logging_1000_steps
+mach3_experiment_dir: /home/driley/Projects-HK-MaCh3/hk_umbrella_tune/mach3-hk
+mach3_core_dir: /home/driley/Projects-HK-MaCh3/hk_umbrella_tune/mach3-core
+fit_executable: JointFit
+scheduler: slurm
+slurm_account: rpp-blairt2k
+env_type: venv
+venv_path: /home/driley/.virtualenv/mach3_batch
+job_description: Octant proposal logging 1000-step stat-only pilot
+email: d.riley.1@research.gla.ac.uk
+parallel_jobs: 5
+batch_name: octant_proposal_logging_1000_steps
+base_config_file: /home/driley/Projects-HK-MaCh3/hk_umbrella_tune/octant_flipping_tests/proposal_logging_1000_steps/base_jointfit.yaml
+testing_mode: true
+umbrella_enabled: true
+umbrella_burnin_only: true
+umbrella_centers: '-90'
+umbrella_overlap: 0.3
+umbrella_beta: 1.0
+umbrella_burnin_steps: 1000
+umbrella_parallel_per_window: 1
+umbrella_parallel_steps: 100
+umbrella_seed_base: 900000
+umbrella_output_dir: /home/driley/Projects-HK-MaCh3/hk_umbrella_tune/octant_flipping_tests/proposal_logging_1000_steps/output
+copy_option: 1
+quick_check_enabled: false
+umbrella_processing_enabled: false

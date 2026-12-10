@@ -1,5 +1,9 @@
 # Notes
 
+Current planning:
+
+- [High-statistics umbrella run plan](high_statistics_umbrella_run_plan.md)
+
 These are annotated copies of historical workspace documents. Their original
 root-level versions are preserved in initial commit `52d5fd3`. Some relative
 links still point to historical source locations. The Dec 1 documents
